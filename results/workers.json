@@ -1,0 +1,79 @@
+{
+  "runtime": "Cyberwave code controller in simulation mode",
+  "mujoco": "3.16.0",
+  "numpy": "2.3.4",
+  "interval": "half-open",
+  "runs": [
+    {
+      "session_uuid": "5a5ad947-52c1-4b54-a775-b8869841ac96",
+      "created_at": "2026-12-27T18:47:31.427191+00:00",
+      "requested": [
+        160,
+        960
+      ],
+      "retained": [
+        160,
+        400
+      ],
+      "elapsed_s": 1957.86,
+      "source_sha256": "582952c613008e6a1399f1163981051bf0406d5b9652ccd3fb4e93a64804fd20"
+    },
+    {
+      "session_uuid": "b939b5a8-65b9-4000-b3de-21bf54cadbc0",
+      "created_at": "2026-12-27T19:03:52.128054+00:00",
+      "requested": [
+        400,
+        680
+      ],
+      "retained": [
+        400,
+        680
+      ],
+      "elapsed_s": 2417.47,
+      "source_sha256": "b4742a539ebcea7fb20f9576ab2007c6c9044b3c5385ce6f5ff4161aa2b0e514"
+    },
+    {
+      "session_uuid": "a9378c7f-f23c-45c4-a4f5-333a9402a2f2",
+      "created_at": "2026-12-27T19:20:30.872754+00:00",
+      "requested": [
+        680,
+        880
+      ],
+      "retained": [
+        680,
+        880
+      ],
+      "elapsed_s": 1618.35,
+      "source_sha256": "e3821a7120c60eb4811d5f616f20da53cfb87a0145ea4a57ad10c6282c72c750"
+    },
+    {
+      "session_uuid": "4e8fd4b1-66a7-444a-ad69-d0a9f50b6881",
+      "created_at": "2026-12-27T19:46:18.358858+00:00",
+      "requested": [
+        880,
+        928
+      ],
+      "retained": [
+        880,
+        928
+      ],
+      "elapsed_s": 381.08,
+      "source_sha256": "2debfd747f82b37c3aee232aca086c51a6f3149f991ecae165828c9ae68b875e"
+    },
+    {
+      "session_uuid": "ca46de14-6fac-44e9-ac44-586c7b6e43b9",
+      "created_at": "2026-12-27T19:48:44.596955+00:00",
+      "requested": [
+        928,
+        960
+      ],
+      "retained": [
+        928,
+        960
+      ],
+      "elapsed_s": 258.29,
+      "source_sha256": "52d6cd980d8e4a356ec071ca1ec98ba23b17fe3758869df548fca6f795935f46"
+    }
+  ],
+  "log_sha256": "313b31c500b59d979ab7faebf54c1178a678cdb3ce70f5c2c8357321e3285c1d"
+}

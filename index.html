@@ -25,6 +25,15 @@ button:hover,button:focus-visible{color:#c0fc45}
 b{color:#c0fc45;font:600 14px ui-monospace,monospace;margin-right:7px}
 p{color:#b8c6d4;max-width:79ch}
 footer{display:flex;gap:24px;flex-wrap:wrap}
+section{border-top:1px solid #304052;padding-top:22px;margin-top:32px}
+h2{font-size:clamp(21px,3vw,30px);letter-spacing:-.035em;margin:0}
+h2 span{color:#c0fc45}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid #273549;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:#b9c6da}
+tbody tr:first-child{color:#c0fc45}
+@media(max-width:520px){table{font-size:14px}th,td{padding:7px 3px}th:last-child,td:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -42,7 +51,26 @@ footer{display:flex;gap:24px;flex-wrap:wrap}
 <button data-time="34"><b>00:34</b>Robot vs human</button>
 </nav>
 <p>Seven controllers played 6,720 rallies on a Cyberwave rink in local MuJoCo. Punch led on points, but the top five were statistically too close to call. Watch its 15 mm forward stroke from both cameras on the real table.</p>
-<footer><a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/games.md">All 21 matchups</a><a href="https://github.com/balakhonoff/so101-hockey-league/releases/download/v1.0.0/so101-air-hockey.mp4">Download HD · 30 MB</a></footer>
+<footer><a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/games.md">Film results · v1</a><a href="https://github.com/balakhonoff/so101-hockey-league/releases/download/v1.0.0/so101-air-hockey.mp4">Download HD · 30 MB</a></footer>
+<section aria-label="Cloud tournament">
+<h2><span>v2</span> · 33,600 rallies on Cyberwave</h2>
+<p>After the film, we tested 800 fresh starts on two parallel cloud controllers. PlannerPro led on points. All five leading players beat the two simpler baselines. No head-to-head difference among the top five survived correction for 21 comparisons.</p>
+<table><thead><tr><th>Strategy</th><th>Mean points</th><th>Wins</th><th>Losses</th><th>Draws</th></tr></thead><tbody>
+<tr><td>PlannerPro</td><td>52.528%</td><td>553</td><td>148</td><td>7,047</td></tr>
+<tr><td>Punch</td><td>52.192%</td><td>543</td><td>190</td><td>7,165</td></tr>
+<tr><td>Sniper</td><td>52.067%</td><td>500</td><td>160</td><td>7,320</td></tr>
+<tr><td>Predictor</td><td>52.021%</td><td>476</td><td>142</td><td>7,448</td></tr>
+<tr><td>Striker</td><td>52.012%</td><td>497</td><td>166</td><td>7,335</td></tr>
+<tr><td>Follower</td><td>48.855%</td><td>451</td><td>567</td><td>5,856</td></tr>
+<tr><td>Static</td><td>40.325%</td><td>100</td><td>1747</td><td>6,649</td></tr>
+</tbody></table>
+<p>27,530 rallies scored after paired physics checks. Mean points weight each opponent equally and award half credit for draws.</p>
+<nav aria-label="Reproduce the project">
+<a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/results/README.md">Read the cloud study</a>
+<a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/cloud/README.md">Build the Cyberwave scene</a>
+<a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/ROBOT.md">Set up a real SO-101</a>
+</nav>
+</section>
 </main>
 <script>
 const video = document.querySelector("video");

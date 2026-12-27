@@ -2,9 +2,27 @@
 
 [![Watch the 54-second SO-101 demo](media/cover.jpg)](https://balakhonoff.github.io/so101-hockey-league/)
 
-**[Watch the demo](https://balakhonoff.github.io/so101-hockey-league/)** · [HD download](https://github.com/balakhonoff/so101-hockey-league/releases/download/v1.0.0/so101-air-hockey.mp4) · [All 21 matchups](games.md) · [Raw results](games.csv)
+**[Watch the demo](https://balakhonoff.github.io/so101-hockey-league/)** · [HD download](https://github.com/balakhonoff/so101-hockey-league/releases/download/v1.0.0/so101-air-hockey.mp4) · [v1 film results](games.md) · [v2 cloud results](results/README.md)
 
 One SO-101 plays air hockey against a human. To compare strategies without asking a person to repeat the same shot thousands of times, I mirrored the arm in simulation and gave seven controllers identical starts.
+
+## v2 · 33,600 rallies on Cyberwave
+
+**PlannerPro led on points.** Every top-five policy beat Follower and Static after correction for all 21 matchups. No top-five pairing met the adjusted significance threshold. The match between PlannerPro and Punch was the closest to doing so, with 35–19 non-tied pairs (raw p = 0.0402, Holm p = 0.4022).
+
+| Rank | Policy | Mean points | Wins | Losses | Draws |
+|---:|---|---:|---:|---:|---:|
+| 1 | PlannerPro | 52.528% | 553 | 148 | 7,047 |
+| 2 | Punch | 52.192% | 543 | 190 | 7,165 |
+| 3 | Sniper | 52.067% | 500 | 160 | 7,320 |
+| 4 | Predictor | 52.021% | 476 | 142 | 7,448 |
+| 5 | Striker | 52.012% | 497 | 166 | 7,335 |
+| 6 | Follower | 48.855% | 451 | 567 | 5,856 |
+| 7 | Static | 40.325% | 100 | 1,747 | 6,649 |
+
+Each opponent gets equal weight. Draws earn half a point. The primary ranking includes 27,530 rallies. Physics checks removed 18.1% of paired starts. Treat these results as a strategy benchmark under the specified model.
+
+[Read the findings](results/README.md) · [All 21 matchups](results/replication.md) · [Cloud CSV](results/replication.csv) · [Reproduce the run](cloud/README.md) · [Timing vs Mac](results/performance.md)
 
 ## Choose a starting point
 
@@ -61,12 +79,13 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest
+python -m cloud.verify
 python calibration.py
 python replay.py
 python report.py
 ```
 
-The last command rebuilds [games.md](games.md) from the supplied CSV. Start with 210 rallies, then repeat the full experiment.
+The cloud verification command works offline. It checks all 800 starts against the saved controller logs, CSV and report. The last command rebuilds [games.md](games.md) from the supplied CSV. Start with 210 rallies, then repeat the full experiment.
 
 ```sh
 python league.py --starts 5 --workers 2 --out smoke.csv
