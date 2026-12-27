@@ -8,19 +8,39 @@ One SO-101 plays air hockey against a human. To compare strategies without askin
 
 ## v2 · 33,600 rallies on Cyberwave
 
-**PlannerPro led on points.** Every top-five policy beat Follower and Static after correction for all 21 matchups. No top-five pairing met the adjusted significance threshold. The match between PlannerPro and Punch was the closest to doing so, with 35–19 non-tied pairs (raw p = 0.0402, Holm p = 0.4022).
+**PlannerPro had the largest margin, with 553 wins and 148 losses (+405).** It finished ahead of all six opponents. Punch came second at +353, with most of its wins against Static and Follower.
 
-| Rank | Policy | Mean points | Wins | Losses | Draws |
-|---:|---|---:|---:|---:|---:|
-| 1 | PlannerPro | 52.528% | 553 | 148 | 7,047 |
-| 2 | Punch | 52.192% | 543 | 190 | 7,165 |
-| 3 | Sniper | 52.067% | 500 | 160 | 7,320 |
-| 4 | Predictor | 52.021% | 476 | 142 | 7,448 |
-| 5 | Striker | 52.012% | 497 | 166 | 7,335 |
-| 6 | Follower | 48.855% | 451 | 567 | 5,856 |
-| 7 | Static | 40.325% | 100 | 1,747 | 6,649 |
+<!-- scoreboard -->
+## Wins minus losses
 
-Each opponent gets equal weight. Draws earn half a point. The primary ranking includes 27,530 rallies. Physics checks removed 18.1% of paired starts. Treat these results as a strategy benchmark under the specified model.
+| Strategy | What it does | Wins | Losses | Difference | Draws |
+|:---|:---|---:|---:|---:|---:|
+| PlannerPro | Accounts for motor lag and covers the next shot | 553 | 148 | **+405** | 7,047 |
+| Punch | Adds a 15 mm forward strike near contact | 543 | 190 | **+353** | 7,165 |
+| Sniper | Angles the rebound toward a corner | 500 | 160 | **+340** | 7,320 |
+| Predictor | Predicts the intercept, including bounces | 476 | 142 | **+334** | 7,448 |
+| Striker | Winds up and sweeps at slow pucks | 497 | 166 | **+331** | 7,335 |
+| Follower | Follows the puck's current position | 451 | 567 | **-116** | 5,856 |
+| Static | Holds the center of the goal | 100 | 1,747 | **-1,647** | 6,649 |
+
+## Head-to-head
+
+Read across a row. Each cell shows **wins–losses** against the column opponent. Bold scores mark a winning record. Draws are omitted.
+
+| Strategy | PlannerPro | Punch | Sniper | Predictor | Striker | Follower | Static |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| PlannerPro | — | **42–25** | **30–28** | **27–21** | **31–27** | **126–36** | **297–11** |
+| Punch | 25–42 | — | 27–33 | 25–29 | 30–31 | **123–42** | **313–13** |
+| Sniper | 28–30 | **33–27** | — | 25–25 | **31–28** | **89–39** | **294–11** |
+| Predictor | 21–27 | **29–25** | 25–25 | — | 25–26 | **92–31** | **284–8** |
+| Striker | 27–31 | **31–30** | 28–31 | **26–25** | — | **91–38** | **294–11** |
+| Follower | 36–126 | 42–123 | 39–89 | 31–92 | 38–91 | — | **265–46** |
+| Static | 11–297 | 13–313 | 11–294 | 8–284 | 11–294 | 46–265 | — |
+<!-- /scoreboard -->
+
+[Explore the scores and draws](https://balakhonoff.github.io/so101-hockey-league/#head-to-head)
+
+The tables include 27,530 rallies after paired physics checks. Draws contribute zero to the difference. Totals reflect different numbers of valid rallies. All five leaders beat Follower and Static in the statistical tests. No difference within the top five was statistically significant after correction for 21 comparisons.
 
 [Read the findings](results/README.md) · [All 21 matchups](results/replication.md) · [Cloud CSV](results/replication.csv) · [Reproduce the run](cloud/README.md) · [Timing vs Mac](results/performance.md)
 
@@ -85,7 +105,7 @@ python replay.py
 python report.py
 ```
 
-The cloud verification command works offline. It checks all 800 starts against the saved controller logs, CSV and report. The last command rebuilds [games.md](games.md) from the supplied CSV. Start with 210 rallies, then repeat the full experiment.
+The cloud verification command works offline. It checks all 800 starts against the saved controller logs, CSV and report. The last command rebuilds [games.md](games.md) from the supplied v1 CSV. Run `python report.py --publish-cloud` to regenerate the v2 report and both public scoreboards from [the cloud CSV](results/replication.csv). Start with 210 rallies, then repeat the full experiment.
 
 ```sh
 python league.py --starts 5 --workers 2 --out smoke.csv
@@ -119,7 +139,7 @@ The renderer verifies the selected results against the log before encoding. The 
 - Seed index i uses 2026122700 + i for the serve and 2026222700 + i for shared observation noise. The two players see mirrored coordinates at 30 Hz with two frames of delay, 1.2 mm Gaussian error per axis and 3.5% missing observations. Commands are delayed 44 ms. Physics steps at 1 ms with commands refreshed at most 4 ms apart.
 - First goal or three seconds. The CSV score is +1 for a left goal scorer, -1 for a right goal scorer and 0 at timeout. The ms column records elapsed simulated milliseconds. The punches column counts applied pulses, including misses.
 - Discard both legs for a matchup and start if either leg has a bat centre above 0.917 m, a puck exit outside the goal mouth, or numerical failure. Checks run at command refreshes. The report also counts individually flagged legs as draws to assess sensitivity.
-- The primary ranking averages points across the six opponents with equal weights. Tests compare paired starts within each matchup. A first-place finish alone does not establish superiority. Short rallies, rigid grips, estimated friction and an approximate strike response limit transfer to a physical robot.
+- The summary sorts by wins minus losses. The original protocol also averages points across the six opponents with equal weights. Tests compare paired starts within each matchup. A first-place finish alone does not establish superiority. Short rallies, rigid grips, estimated friction and an approximate strike response limit transfer to a physical robot.
 
 ## Model and policy provenance
 

@@ -2,15 +2,45 @@
 
 33,600 rallies scheduled · 27,530 scored · 3035 paired starts excluded ({'lift': 1896, 'exit': 1139}) · 6215 Punch commands applied in scored rallies.
 
-| Rank | Player | Wins | Losses | Draws | Mean points (%) |
-|---:|:---|---:|---:|---:|---:|
-| 1 | PlannerPro | 553 | 148 | 7047 | 52.528 |
-| 2 | Punch | 543 | 190 | 7165 | 52.192 |
-| 3 | Sniper | 500 | 160 | 7320 | 52.067 |
-| 4 | Predictor | 476 | 142 | 7448 | 52.021 |
-| 5 | Striker | 497 | 166 | 7335 | 52.012 |
-| 6 | Follower | 451 | 567 | 5856 | 48.855 |
-| 7 | Static | 100 | 1747 | 6649 | 40.325 |
+## Wins minus losses
+
+| Strategy | What it does | Wins | Losses | Difference | Draws |
+|:---|:---|---:|---:|---:|---:|
+| PlannerPro | Accounts for motor lag and covers the next shot | 553 | 148 | **+405** | 7,047 |
+| Punch | Adds a 15 mm forward strike near contact | 543 | 190 | **+353** | 7,165 |
+| Sniper | Angles the rebound toward a corner | 500 | 160 | **+340** | 7,320 |
+| Predictor | Predicts the intercept, including bounces | 476 | 142 | **+334** | 7,448 |
+| Striker | Winds up and sweeps at slow pucks | 497 | 166 | **+331** | 7,335 |
+| Follower | Follows the puck's current position | 451 | 567 | **-116** | 5,856 |
+| Static | Holds the center of the goal | 100 | 1,747 | **-1,647** | 6,649 |
+
+## Head-to-head
+
+Read across a row. Each cell shows **wins–losses** against the column opponent. Bold scores mark a winning record. Draws are omitted.
+
+| Strategy | PlannerPro | Punch | Sniper | Predictor | Striker | Follower | Static |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| PlannerPro | — | **42–25** | **30–28** | **27–21** | **31–27** | **126–36** | **297–11** |
+| Punch | 25–42 | — | 27–33 | 25–29 | 30–31 | **123–42** | **313–13** |
+| Sniper | 28–30 | **33–27** | — | 25–25 | **31–28** | **89–39** | **294–11** |
+| Predictor | 21–27 | **29–25** | 25–25 | — | 25–26 | **92–31** | **284–8** |
+| Striker | 27–31 | **31–30** | 28–31 | **26–25** | — | **91–38** | **294–11** |
+| Follower | 36–126 | 42–123 | 39–89 | 31–92 | 38–91 | — | **265–46** |
+| Static | 11–297 | 13–313 | 11–294 | 8–284 | 11–294 | 46–265 | — |
+
+## Scoring used in the original protocol
+
+The standings above use total wins minus losses. The original ranking gives each opponent equal weight, since physics exclusions can leave different numbers of valid rallies.
+
+| Rank | Player | Mean points (%) |
+|---:|:---|---:|
+| 1 | PlannerPro | 52.528 |
+| 2 | Punch | 52.192 |
+| 3 | Sniper | 52.067 |
+| 4 | Predictor | 52.021 |
+| 5 | Striker | 52.012 |
+| 6 | Follower | 48.855 |
+| 7 | Static | 40.325 |
 
 Each opponent has equal weight. A win earns 1, a draw 0.5 and a loss 0. Ranking is descriptive.
 

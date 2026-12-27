@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a101d">
 <title>SO-101 Air Hockey League | 54-second demo</title>
-<meta name="description" content="Seven controllers compete in 6,720 simulated rallies. Watch a real SO-101 play a human, then replay the benchmark.">
+<meta name="description" content="Watch a real SO-101 play air hockey, then compare seven strategies across 33,600 simulated rallies on Cyberwave.">
 <meta property="og:image" content="https://balakhonoff.github.io/so101-hockey-league/media/cover.jpg">
 <meta property="og:title" content="SO-101 Air Hockey League">
 <style>
@@ -24,21 +24,52 @@ button{background:none;cursor:pointer;border:none;padding:5px 0;color:#f6f8fd;fo
 button:hover,button:focus-visible{color:#c0fc45}
 b{color:#c0fc45;font:600 14px ui-monospace,monospace;margin-right:7px}
 p{color:#b8c6d4;max-width:79ch}
-footer{display:flex;gap:24px;flex-wrap:wrap}
+footer{display:flex;flex-wrap:wrap;gap:24px;flex-wrap:wrap}
 section{border-top:1px solid #304052;padding-top:22px;margin-top:32px}
 h2{font-size:clamp(21px,3vw,30px);letter-spacing:-.035em;margin:0}
 h2 span{color:#c0fc45}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:9px 6px;border-bottom:1px solid #273549;text-align:right}
-th:first-child,td:first-child{text-align:left}
-th{font-size:14px;color:#b9c6da}
-tbody tr:first-child{color:#c0fc45}
-@media(max-width:520px){table{font-size:14px}th,td{padding:7px 3px}th:last-child,td:last-child{display:none}}
+h3{font-size:23px;margin:34px 0 0;scroll-margin-top:16px}
+.scroll{overflow-x:auto;scrollbar-color:#41516c #122137}
+table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid #273549}
+th:first-child{text-align:left}
+thead th{font-size:14px;font-weight:600;color:#b9c6da}
+tbody th{font-size:16px;font-weight:650}
+.standings small{display:block;color:#b9c6da;font-size:14px;font-weight:400;margin-top:3px;white-space:normal}
+.standings td{color:#cbd6e2}
+.standings .diff{font-weight:750;color:#fff;font-size:19px}
+.standings tbody tr:first-child{background:#172832}
+.standings tbody tr:first-child :is(th,.diff){color:#c0fc45}
+.matrix{border-spacing:4px;font-size:15px}
+.matrix tr>*{border:0;text-align:center}
+.matrix th:first-child{text-align:left;position:sticky;left:0;background:#0a101d;z-index:1;box-shadow:4px 0 0 #0a101d}
+.matrix td{min-width:83px;padding:0;border-radius:6px}
+.matrix button{display:block;width:100%;padding:14px 6px;color:inherit;font:inherit;font-variant-numeric:tabular-nums;border-radius:6px}
+.matrix button:is(:focus-visible,:hover,[aria-pressed=true]){outline:2px solid #fff;outline-offset:-2px}
+.win{color:#cdff92;background:#203b32;font-weight:700}
+.loss{color:#ffc4b9;background:#3b2631}
+.tie{color:#d7e1ee;background:#253149}
+.self{color:#70829a}
+#matchup{display:block;font-variant-numeric:tabular-nums;padding:14px 10px;margin:8px 0 24px;color:#97eafa;background:#101d30;border-radius:6px}
+#standings{scroll-margin-top:14px}
+@media(max-width:730px){
+  .standings{font-size:14px}
+  .standings th,.standings td{padding:10px 5px}
+  .standings th{font-size:13px}
+  .standings .diff{font-size:16px}
+  .standings small{font-size:12px;max-width:170px}
+  .matrix th{font-size:13px;padding:8px 4px}
+  .matrix td{min-width:72px}
+}
+@media(max-width:480px){
+  .standings tr>:last-child{display:none}
+  .standings small{max-width:124px}
+}
 </style>
 </head>
 <body>
 <main>
-<header><h1>SO-101 Air Hockey League</h1><a href="https://github.com/balakhonoff/so101-hockey-league">Code &amp; README ↗</a></header>
+<header><h1>SO-101 Air Hockey League</h1><nav aria-label="Project"><a href="#head-to-head">Head-to-head ↓</a><a href="https://github.com/balakhonoff/so101-hockey-league">Code &amp; README ↗</a></nav></header>
 <video controls playsinline preload="metadata" poster="media/cover.jpg" aria-label="Robot air hockey demonstration with English titles and instrumental music">
 <source src="media/demo.mp4" type="video/mp4">
 <a href="media/demo.mp4">Download the video</a>
@@ -52,19 +83,92 @@ tbody tr:first-child{color:#c0fc45}
 </nav>
 <p>Seven controllers played 6,720 rallies on a Cyberwave rink in local MuJoCo. Punch led on points, but the top five were statistically too close to call. Watch its 15 mm forward stroke from both cameras on the real table.</p>
 <footer><a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/games.md">Film results · v1</a><a href="https://github.com/balakhonoff/so101-hockey-league/releases/download/v1.0.0/so101-air-hockey.mp4">Download HD · 30 MB</a></footer>
-<section aria-label="Cloud tournament">
+<section id="standings" aria-label="Cloud tournament">
 <h2><span>v2</span> · 33,600 rallies on Cyberwave</h2>
-<p>After the film, we tested 800 fresh starts on two parallel cloud controllers. PlannerPro led on points. All five leading players beat the two simpler baselines. No head-to-head difference among the top five survived correction for 21 comparisons.</p>
-<table><thead><tr><th>Strategy</th><th>Mean points</th><th>Wins</th><th>Losses</th><th>Draws</th></tr></thead><tbody>
-<tr><td>PlannerPro</td><td>52.528%</td><td>553</td><td>148</td><td>7,047</td></tr>
-<tr><td>Punch</td><td>52.192%</td><td>543</td><td>190</td><td>7,165</td></tr>
-<tr><td>Sniper</td><td>52.067%</td><td>500</td><td>160</td><td>7,320</td></tr>
-<tr><td>Predictor</td><td>52.021%</td><td>476</td><td>142</td><td>7,448</td></tr>
-<tr><td>Striker</td><td>52.012%</td><td>497</td><td>166</td><td>7,335</td></tr>
-<tr><td>Follower</td><td>48.855%</td><td>451</td><td>567</td><td>5,856</td></tr>
-<tr><td>Static</td><td>40.325%</td><td>100</td><td>1747</td><td>6,649</td></tr>
-</tbody></table>
-<p>27,530 rallies scored after paired physics checks. Mean points weight each opponent equally and award half credit for draws.</p>
+<p><strong>PlannerPro finished at +405</strong> with 553 wins and 148 losses. It won the series against each of the six other strategies. Runner-up Punch finished at +353 and won two series.</p>
+<!-- scoreboard -->
+<div class="scroll"><table class="standings" aria-label="Ranked by wins minus losses">
+<thead><tr><th scope="col">Strategy</th><th scope="col">Wins</th><th scope="col">Losses</th><th scope="col">Difference</th><th scope="col">Draws</th></tr></thead><tbody>
+<tr><th scope="row">PlannerPro<small>Accounts for motor lag and covers the next shot</small></th><td>553</td><td>148</td><td class="diff">+405</td><td>7,047</td></tr>
+<tr><th scope="row">Punch<small>Adds a 15 mm forward strike near contact</small></th><td>543</td><td>190</td><td class="diff">+353</td><td>7,165</td></tr>
+<tr><th scope="row">Sniper<small>Angles the rebound toward a corner</small></th><td>500</td><td>160</td><td class="diff">+340</td><td>7,320</td></tr>
+<tr><th scope="row">Predictor<small>Predicts the intercept, including bounces</small></th><td>476</td><td>142</td><td class="diff">+334</td><td>7,448</td></tr>
+<tr><th scope="row">Striker<small>Winds up and sweeps at slow pucks</small></th><td>497</td><td>166</td><td class="diff">+331</td><td>7,335</td></tr>
+<tr><th scope="row">Follower<small>Follows the puck&#x27;s current position</small></th><td>451</td><td>567</td><td class="diff">-116</td><td>5,856</td></tr>
+<tr><th scope="row">Static<small>Holds the center of the goal</small></th><td>100</td><td>1,747</td><td class="diff">-1,647</td><td>6,649</td></tr>
+</tbody></table></div>
+<h3 id="head-to-head">Head-to-head</h3>
+<p>Read across a row for wins–losses against each opponent. Select a score to see the draws.</p>
+<div class="scroll" role="region" aria-label="All matchups" tabindex="0">
+<table class="matrix" aria-labelledby="head-to-head">
+<thead><tr><th scope="col">Strategy</th><th scope="col">PlannerPro</th><th scope="col">Punch</th><th scope="col">Sniper</th><th scope="col">Predictor</th><th scope="col">Striker</th><th scope="col">Follower</th><th scope="col">Static</th></tr></thead><tbody>
+<tr><th scope="row">PlannerPro</th>
+<td class="self">—</td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Punch · 42 wins, 25 losses, 1,209 draws">42–25</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Sniper · 30 wins, 28 losses, 1,250 draws">30–28</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Predictor · 27 wins, 21 losses, 1,268 draws">27–21</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Striker · 31 wins, 27 losses, 1,246 draws">31–27</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Follower · 126 wins, 36 losses, 954 draws">126–36</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Static · 297 wins, 11 losses, 1,120 draws">297–11</button></td>
+</tr>
+<tr><th scope="row">Punch</th>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs PlannerPro · 25 wins, 42 losses, 1,209 draws">25–42</button></td>
+<td class="self">—</td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Sniper · 27 wins, 33 losses, 1,304 draws">27–33</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Predictor · 25 wins, 29 losses, 1,324 draws">25–29</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Striker · 30 wins, 31 losses, 1,305 draws">30–31</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Punch vs Follower · 123 wins, 42 losses, 917 draws">123–42</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Punch vs Static · 313 wins, 13 losses, 1,106 draws">313–13</button></td>
+</tr>
+<tr><th scope="row">Sniper</th>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Sniper vs PlannerPro · 28 wins, 30 losses, 1,250 draws">28–30</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Punch · 33 wins, 27 losses, 1,304 draws">33–27</button></td>
+<td class="self">—</td>
+<td class="tie"><button type="button" aria-pressed="false" aria-label="Sniper vs Predictor · 25 wins, 25 losses, 1,340 draws">25–25</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Striker · 31 wins, 28 losses, 1,331 draws">31–28</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Follower · 89 wins, 39 losses, 966 draws">89–39</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Static · 294 wins, 11 losses, 1,129 draws">294–11</button></td>
+</tr>
+<tr><th scope="row">Predictor</th>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Predictor vs PlannerPro · 21 wins, 27 losses, 1,268 draws">21–27</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Punch · 29 wins, 25 losses, 1,324 draws">29–25</button></td>
+<td class="tie"><button type="button" aria-pressed="false" aria-label="Predictor vs Sniper · 25 wins, 25 losses, 1,340 draws">25–25</button></td>
+<td class="self">—</td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Predictor vs Striker · 25 wins, 26 losses, 1,345 draws">25–26</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Follower · 92 wins, 31 losses, 1,023 draws">92–31</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Static · 284 wins, 8 losses, 1,148 draws">284–8</button></td>
+</tr>
+<tr><th scope="row">Striker</th>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Striker vs PlannerPro · 27 wins, 31 losses, 1,246 draws">27–31</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Punch · 31 wins, 30 losses, 1,305 draws">31–30</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Striker vs Sniper · 28 wins, 31 losses, 1,331 draws">28–31</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Predictor · 26 wins, 25 losses, 1,345 draws">26–25</button></td>
+<td class="self">—</td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Follower · 91 wins, 38 losses, 979 draws">91–38</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Static · 294 wins, 11 losses, 1,129 draws">294–11</button></td>
+</tr>
+<tr><th scope="row">Follower</th>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs PlannerPro · 36 wins, 126 losses, 954 draws">36–126</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Punch · 42 wins, 123 losses, 917 draws">42–123</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Sniper · 39 wins, 89 losses, 966 draws">39–89</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Predictor · 31 wins, 92 losses, 1,023 draws">31–92</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Striker · 38 wins, 91 losses, 979 draws">38–91</button></td>
+<td class="self">—</td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Follower vs Static · 265 wins, 46 losses, 1,017 draws">265–46</button></td>
+</tr>
+<tr><th scope="row">Static</th>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs PlannerPro · 11 wins, 297 losses, 1,120 draws">11–297</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Punch · 13 wins, 313 losses, 1,106 draws">13–313</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Sniper · 11 wins, 294 losses, 1,129 draws">11–294</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Predictor · 8 wins, 284 losses, 1,148 draws">8–284</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Striker · 11 wins, 294 losses, 1,129 draws">11–294</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Follower · 46 wins, 265 losses, 1,017 draws">46–265</button></td>
+<td class="self">—</td>
+</tr>
+</tbody></table></div>
+<output id="matchup" aria-live="polite"></output>
+<!-- /scoreboard -->
+<p>27,530 rallies counted after physics checks. Draws contribute zero to wins minus losses. No difference among the five leaders was statistically significant after correcting for all 21 matchups.</p>
 <nav aria-label="Reproduce the project">
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/results/README.md">Read the cloud study</a>
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/cloud/README.md">Build the Cyberwave scene</a>
@@ -80,6 +184,18 @@ document.querySelectorAll("button[data-time]").forEach(button => {
     video.play();
   });
 });
+const matrix = document.querySelector(".matrix");
+const detail = document.querySelector("#matchup");
+function selectScore(button) {
+  matrix.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
+  button.setAttribute("aria-pressed", "true");
+  detail.textContent = button.getAttribute("aria-label");
+}
+matrix.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (button) selectScore(button);
+});
+selectScore(matrix.querySelector("button"));
 </script>
 </body>
 </html>

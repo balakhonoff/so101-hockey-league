@@ -1,8 +1,8 @@
 # Cyberwave replication · 27 December 2026
 
-**PlannerPro finished first on points.** It beat Punch 42–25 in scored goals, with 1,209 draws. After correcting for all 21 matchups, the experiment still cannot identify a unique winner among the top five. Each of the five beats both Follower and Static under the planned tests. Follower also beats Static.
+**PlannerPro had the best win–loss difference (+405), followed by Punch (+353) and Sniper (+340).** PlannerPro finished ahead of each opponent, including a 42–25 record against Punch with 1,209 draws. After correcting for all 21 matchups, the experiment still cannot identify a unique winner among the top five. Each of the five beats both Follower and Static under the planned tests. Follower also beats Static.
 
-[Full table and all 21 tests](replication.md) · [Raw worker rows](cloud.log) · [CSV](replication.csv) · [Session manifest](workers.json) · [Audit instructions](../cloud/README.md#how-to-audit-this-run)
+[Standings](replication.md#wins-minus-losses) · [Head-to-head table](replication.md#head-to-head) · [All 21 tests](replication.md#all-matchups) · [Raw worker rows](cloud.log) · [CSV](replication.csv) · [Session manifest](workers.json) · [Audit instructions](../cloud/README.md#how-to-audit-this-run)
 
 | Experiment | Local v1 shown in the film | Cyberwave v2 |
 |---|---:|---:|
@@ -14,7 +14,7 @@
 | Leader by mean points | Punch | PlannerPro |
 | Leader if flagged legs count as draws | PlannerPro | PlannerPro |
 
-The fivefold replication used the [frozen protocol](protocol.md). Both arms and the puck were stepped inside Cyberwave's hosted Python code controllers, in simulation mode. The local machine collected rows and computed the report. Neither the original tournament nor the Mac timing check contributed scores. The model and policy snapshots are unchanged. The server runtime differs from v1, so differences between the two leaderboards cannot be attributed solely to sample size.
+The summary shows total wins minus losses. The [original scoring rule](replication.md#scoring-used-in-the-original-protocol) weights each opponent equally and gives the same order for v2. The fivefold replication used the [frozen protocol](protocol.md). Both arms and the puck were stepped inside Cyberwave's hosted Python code controllers, in simulation mode. The local machine collected rows and computed the report. Neither the original tournament nor the Mac timing check contributed scores. The model and policy snapshots are unchanged. The server runtime differs from v1, so differences between the two leaderboards cannot be attributed solely to sample size.
 
 ## Why five times as many games still leave uncertainty
 

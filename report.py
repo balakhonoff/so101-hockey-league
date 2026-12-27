@@ -1,9 +1,14 @@
 """Validate the full paired schedule, compute rankings and exact matched tests."""
 
-import argparse, csv, itertools, math
+import argparse
+import csv
+import itertools
+import math
 from collections import Counter
 from pathlib import Path
+
 from players import PLAYERS
+from scoreboard import Scoreboard
 
 
 def sign_test(pos, neg):
@@ -11,14 +16,13 @@ def sign_test(pos, neg):
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(pos, neg) + 1)) / 2**n)
 
 
-def report(path, starts, start=0):
+def analyze(path, starts, start=0):
     with open(path) as f:
         rows = list(csv.DictReader(f))
     games = {(int(r["seed"]), r["left"], r["right"]): r for r in rows}
     if len(games) != len(rows) or len(rows) != starts * 42:
         raise ValueError("Incomplete or duplicate schedule")
     pairs = []
-    stats = {p: Counter() for p in PLAYERS}
     rates = {p: [] for p in PLAYERS}
     alt = Counter()
     rejected = Counter()
@@ -44,7 +48,6 @@ def report(path, starts, start=0):
             signs[(x + y > 0) - (x + y < 0)] += 1
         w, l, d = results[1], results[-1], results[0]
         for p, u, v in [(a, w, l), (b, l, w)]:
-            stats[p].update(w=u, l=v, d=d)
             rates[p].append((u + 0.5 * d) / (u + v + d))
         pairs.append(
             [a, b, w, l, d, signs[1], signs[-1], sign_test(signs[1], signs[-1])]
@@ -54,19 +57,23 @@ def report(path, starts, start=0):
         adjusted = max(adjusted, min(1, row[-1] * (len(pairs) - i)))
         row.append(adjusted)
     ranked = sorted(PLAYERS, key=lambda p: -sum(rates[p]))
+    board = Scoreboard(pairs)
     lines = [
         "# SO-101 air hockey · Round robin",
         "",
         f"{len(rows):,} rallies scheduled · {len(rows) - 2 * bad.total():,} scored · {bad.total()} paired starts excluded ({dict(bad)}) · {shots} Punch commands applied in scored rallies.",
         "",
-        "| Rank | Player | Wins | Losses | Draws | Mean points (%) |",
-        "|---:|:---|---:|---:|---:|---:|",
+        board.markdown(),
+        "",
+        "## Scoring used in the original protocol",
+        "",
+        "The standings above use total wins minus losses. The original ranking gives each opponent equal weight, since physics exclusions can leave different numbers of valid rallies.",
+        "",
+        "| Rank | Player | Mean points (%) |",
+        "|---:|:---|---:|",
     ]
     for rank, p in enumerate(ranked, 1):
-        c = stats[p]
-        lines.append(
-            f"| {rank} | {p} | {c['w']} | {c['l']} | {c['d']} | {100 * sum(rates[p]) / 6:.3f} |"
-        )
+        lines.append(f"| {rank} | {p} | {100 * sum(rates[p]) / 6:.3f} |")
     lines += [
         "",
         "Each opponent has equal weight. A win earns 1, a draw 0.5 and a loss 0. Ranking is descriptive.",
@@ -91,7 +98,25 @@ def report(path, starts, start=0):
     ]
     for p in sorted(PLAYERS, key=lambda p: -alt[p]):
         lines.append(f"| {p} | {rejected[p]} | {100 * alt[p] / (24 * starts):.3f} |")
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n", board
+
+
+def report(path, starts, start=0):
+    return analyze(path, starts, start)[0]
+
+
+def publish_cloud(root):
+    """Rebuild the published scoreboards only from the archived cloud schedule."""
+    path = root / "results/replication.csv"
+    text, board = analyze(path, 800, 160)
+    path.with_suffix(".md").write_text(text)
+    for name, table in [("README.md", board.markdown()), ("index.html", board.html())]:
+        file = root / name
+        before, rest = file.read_text().split("<!-- scoreboard -->")
+        _, after = rest.split("<!-- /scoreboard -->")
+        file.write_text(
+            before + "<!-- scoreboard -->\n" + table + "\n<!-- /scoreboard -->" + after
+        )
 
 
 if __name__ == "__main__":
@@ -99,5 +124,15 @@ if __name__ == "__main__":
     parser.add_argument("csv", nargs="?", default="games.csv")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--starts", type=int, default=160)
+    parser.add_argument(
+        "--publish-cloud",
+        action="store_true",
+        help="Update the cloud report, README and website from results/replication.csv",
+    )
     args = parser.parse_args()
-    Path(args.csv).with_suffix(".md").write_text(report(args.csv, args.starts, args.start))
+    if args.publish_cloud:
+        publish_cloud(Path(__file__).resolve().parent)
+        raise SystemExit
+    Path(args.csv).with_suffix(".md").write_text(
+        report(args.csv, args.starts, args.start)
+    )
