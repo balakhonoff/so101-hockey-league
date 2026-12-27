@@ -1,8 +1,8 @@
 # SO-101 Air Hockey League
 
-[![Watch the 54-second SO-101 demo](media/cover.jpg)](https://raw.githubusercontent.com/balakhonoff/so101-hockey-league/main/media/demo.mp4)
+[![Watch the 54-second SO-101 demo](media/cover.jpg)](https://balakhonoff.github.io/so101-hockey-league/)
 
-**[Watch the demo](https://raw.githubusercontent.com/balakhonoff/so101-hockey-league/main/media/demo.mp4)** · [HD download](https://github.com/balakhonoff/so101-hockey-league/releases/download/v1.0.0/so101-air-hockey.mp4) · [All 21 matchups](games.md) · [Raw results](games.csv)
+**[Watch the demo](https://balakhonoff.github.io/so101-hockey-league/)** · [HD download](https://github.com/balakhonoff/so101-hockey-league/releases/download/v1.0.0/so101-air-hockey.mp4) · [All 21 matchups](games.md) · [Raw results](games.csv)
 
 One SO-101 plays air hockey against a human. To compare strategies without asking a person to repeat the same shot thousands of times, I mirrored the arm in simulation and gave seven controllers identical starts.
 
