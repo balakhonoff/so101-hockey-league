@@ -11,7 +11,7 @@ def sign_test(pos, neg):
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(pos, neg) + 1)) / 2**n)
 
 
-def report(path, starts):
+def report(path, starts, start=0):
     with open(path) as f:
         rows = list(csv.DictReader(f))
     games = {(int(r["seed"]), r["left"], r["right"]): r for r in rows}
@@ -27,7 +27,7 @@ def report(path, starts):
     for a, b in itertools.combinations(PLAYERS, 2):
         results = Counter()
         signs = Counter()
-        for i in range(starts):
+        for i in range(start, start + starts):
             first, second = games[i, a, b], games[i, b, a]
             for r in (first, second):
                 value = 0 if r["invalid"] else int(r["score"])
@@ -97,6 +97,7 @@ def report(path, starts):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("csv", nargs="?", default="games.csv")
+    parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--starts", type=int, default=160)
     args = parser.parse_args()
-    Path(args.csv).with_suffix(".md").write_text(report(args.csv, args.starts))
+    Path(args.csv).with_suffix(".md").write_text(report(args.csv, args.starts, args.start))

@@ -126,13 +126,16 @@ def play(job, record=None):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--starts", type=int, default=160)
     parser.add_argument("--workers", type=int, default=7)
     parser.add_argument("--out", default="games.csv")
     args = parser.parse_args()
+    if args.start < 0 or args.starts < 1 or args.workers < 1:
+        parser.error("Require nonnegative start and positive starts and workers")
     jobs = [
         (i, l, r)
-        for i in range(args.starts)
+        for i in range(args.start, args.start + args.starts)
         for a, b in itertools.combinations(PLAYERS, 2)
         for l, r in [(a, b), (b, a)]
     ]
