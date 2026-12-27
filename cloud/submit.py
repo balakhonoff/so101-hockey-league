@@ -5,26 +5,26 @@ import hashlib
 import json
 import time
 from pathlib import Path
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from cloud.build import source
 from cloud.client import api
 from cloud.decode import parse
 
 
-def collect(folder, base, policy, start, stop, sid):
+def collect(folder, base, policy, start, stop, sid, marker):
     seen = {}
     session = None
     deadline = time.monotonic() + 180
     while len(seen) < stop - start:
-        sessions = api(base + "/online-controllers")
+        sessions = api(base + "/online-controllers?active_only=false")
         row = next((x for x in sessions if x["controller_policy_uuid"] == policy), None)
         if not row:
             if session or time.monotonic() > deadline:
                 raise RuntimeError("Session unavailable")
         else:
             if row["phase"] == "failed":
-                raise RuntimeError("Controller failed")
+                raise RuntimeError("Controller failed: " + str(row.get("stop_reason")))
             session = str(UUID(row["uuid"]))
             content = (
                 api(f"{base}/online-controllers/{session}/logs?limit=1600").get(
@@ -32,7 +32,11 @@ def collect(folder, base, policy, start, stop, sid):
                 )
                 or ""
             )
+            # Only consume the current run, even when the cloud host retained old logs.
             for line in content.splitlines():
+                if not line.startswith(marker + " "):
+                    continue
+                line = line[len(marker) + 1 :]
                 if line.startswith("LEAGUE_ERROR"):
                     raise RuntimeError("Inspect the controller logs")
                 if not line.startswith("LEAGUE_ROW "):
@@ -77,7 +81,9 @@ def main():
     )
     a = p.parse_args()
     base = "environments/" + str(a.environment)
-    code = source(a.start, a.stop)
+    marker = uuid4().hex
+    code = source(a.start, a.stop).replace('print("LEAGUE_', f'print("{marker} LEAGUE_')
+    compile(code, "controller", "exec")
     if api("twins/" + str(a.twin))["environment_uuid"] != str(a.environment):
         raise ValueError("Twin is outside the specified environment")
     active = api(base + "/simulations")["active_simulations"]
@@ -115,6 +121,7 @@ def main():
         json.dumps(
             {
                 "simulation": sid,
+                "log_marker": marker,
                 "policy": policy,
                 "start": a.start,
                 "stop": a.stop,
@@ -134,7 +141,7 @@ def main():
                 "confirm_live": False,
             },
         )
-        collect(a.directory, base, policy, a.start, a.stop, sid)
+        collect(a.directory, base, policy, a.start, a.stop, sid, marker)
     finally:
         print(
             "Stopping league controller. Stop your simulation separately to end billing."

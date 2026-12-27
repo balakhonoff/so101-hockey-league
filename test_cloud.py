@@ -89,3 +89,26 @@ class Editor(unittest.TestCase):
         with patch("builtins.print"):
             result = create(workspace, "mock", request)
         self.assertEqual(len(result["twins"]), 6)
+
+
+class HostedLogs(unittest.TestCase):
+    def test_ignore_prior_workload(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from uuid import uuid4
+
+        from cloud.submit import collect
+
+        row = "LEAGUE_ROW 160 " + ",".join(["0:3000:0:"] * 42) + " 7.42"
+        sessions = [
+            {"controller_policy_uuid": "test", "phase": "running", "uuid": str(uuid4())}
+        ]
+        logs = {"content": "prior " + row.replace("7.42", "6.00") + "\ncurrent " + row}
+        with (
+            TemporaryDirectory() as tmp,
+            patch("cloud.submit.api", side_effect=[sessions, logs]),
+            patch("builtins.print", wraps=print),
+        ):
+            collect(Path(tmp), "simulation", "test", 160, 161, "sim", "current")
+            self.assertEqual((Path(tmp) / "rows.log").read_text().strip(), row)
