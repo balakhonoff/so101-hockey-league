@@ -1,0 +1,97 @@
+# SO-101 Air Hockey League
+
+[![Watch the 54-second SO-101 demo](media/cover.jpg)](https://raw.githubusercontent.com/balakhonoff/so101-hockey-league/main/media/demo.mp4)
+
+**[Watch the demo](https://raw.githubusercontent.com/balakhonoff/so101-hockey-league/main/media/demo.mp4)** · [HD download](https://github.com/balakhonoff/so101-hockey-league/releases/download/v1.0.0/so101-air-hockey.mp4) · [All 21 matchups](games.md) · [Raw results](games.csv)
+
+One SO-101 plays air hockey against a human. To compare strategies without asking a person to repeat the same shot thousands of times, I mirrored the arm in simulation and gave seven controllers identical starts.
+
+**Punch led on points.** It used a 15 mm forward stroke and won 130 scored rallies. Its head-to-head score against Striker was 7–7. The top five were statistically unresolved. A different treatment of invalid rallies put PlannerPro first.
+
+| Demo time | What to look for |
+|---|---|
+| 00:04 | A 20-second sweep at 4× speed maps the red mallet's arc. |
+| 00:09 | The real arm and simulator receive the same pan targets. |
+| 00:12 | Two virtual arms play the round robin. The speed cuts show logged rallies. |
+| 00:26 | Standings include 5,584 of 6,720 rallies after physics checks. |
+| 00:34 | Overhead and wrist cameras show Punch playing a human. The pulse indicator follows recorded commands. |
+
+## Where Cyberwave fits
+
+The Cyberwave scene export supplied the starting SO-101 model and rink. The local duel mirrors a second arm, preserves wrist camera mounts and incorporates recorded rink registration and motion measurements. MuJoCo runs the physics locally. The benchmark has no hardware, account, cloud or camera connection. It evaluates decisions using simulated puck detections. It does not test RGB perception.
+
+| Controller | Decision |
+|---|---|
+| Static | Hold the middle of the goal. |
+| Follower | Match the last observed lateral puck position. |
+| Predictor | Project the crossing point including side rebounds. |
+| Striker | Add a windup and lateral sweep for slow pucks. |
+| Sniper | Offset a reachable block to angle its rebound toward a corner. |
+| PlannerPro | Compare five pan commands accounting for lag and prepare for a return. |
+| Punch | Trigger a short forward stroke near contact, subject to alignment and rail clearance. |
+
+## Run it locally
+
+Python 3.12, MuJoCo 3.3.0 and NumPy 2.2.6. No robot, camera, account or display is needed for the numerical tests. From a macOS or Linux terminal, run the following.
+
+```sh
+git clone https://github.com/balakhonoff/so101-hockey-league.git
+cd so101-hockey-league
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest
+python calibration.py
+python replay.py
+python report.py
+```
+
+The last command rebuilds [games.md](games.md) from the supplied CSV. Start with 210 rallies, then repeat the full experiment.
+
+```sh
+python league.py --starts 5 --workers 2 --out smoke.csv
+python report.py smoke.csv --starts 5
+python league.py --workers 7 --out rerun.csv
+python report.py rerun.csv
+```
+
+Read `smoke.md` and `rerun.md`. Use a fresh CSV name on every run. Reduce the worker count on smaller machines. The random seeds are fixed, but contact outcomes may vary across platforms.
+
+### Reproduce the real-data checks
+
+- [calibration.py](calibration.py) fits a circle to an earlier recorded sweep, then replays 1,549 pan commands from a separate game. The original simulation trace is stored alongside the measurements. The fitted simulation runs from the bundled XML. Expected tracking RMSE drops from 2.60° to 1.34°.
+- [replay.py](replay.py) sends 3,578 recorded observations from the 15 mm game through the standalone Punch policy. The median absolute pan target error is 0.026°. Of 36 recorded pulses, 34 replay on exactly the same frame. The replay uses rounded inputs. It cannot measure how a different decision would have changed the puck's path.
+- [Data notes](data/README.md) explain coordinates, timing, clips and the separate calibration sessions. This package reproduces the simulation and offline checks. It contains no physical motor driver.
+
+### Render goals
+
+To recreate [three scored rallies](highlights.mp4) with the original timing, install FFmpeg, enable an OpenGL rendering context, and supply a local TrueType font. On macOS, for example, run
+
+```sh
+python -m pip install Pillow
+python highlights.py --font "/System/Library/Fonts/Supplemental/Arial Bold.ttf" --out replay.mp4
+```
+
+The renderer verifies the selected results against the log before encoding. The 54-second film is an edited montage with real footage and music. The replay command renders the tournament excerpts only.
+
+## Rules and interpretation
+
+- All 21 matchups use the same 160 starts. Each start is played twice with controllers swapped. 32 starts place a resting puck near the left striker, 128 send a puck from midfield toward the left. Each controller receives both roles.
+- Seed index i uses 2026122700 + i for the serve and 2026222700 + i for shared observation noise. The two players see mirrored coordinates at 30 Hz with two frames of delay, 1.2 mm Gaussian error per axis and 3.5% missing observations. Commands are delayed 44 ms. Physics steps at 1 ms with commands refreshed at most 4 ms apart.
+- First goal or three seconds. The CSV score is +1 for a left goal scorer, -1 for a right goal scorer and 0 at timeout. The ms column records elapsed simulated milliseconds. The punches column counts applied pulses, including misses.
+- Discard both legs for a matchup and start if either leg has a bat centre above 0.917 m, a puck exit outside the goal mouth, or numerical failure. Checks run at command refreshes. The report also counts individually flagged legs as draws to assess sensitivity.
+- The primary ranking averages points across the six opponents with equal weights. Tests compare paired starts within each matchup. A first-place finish alone does not establish superiority. Short rallies, rigid grips, estimated friction and an approximate strike response limit transfer to a physical robot.
+
+## Model and policy provenance
+
+The local calibration snapshot in scene/ includes the 2026-12-27 18:03:56 registration and validation summary. Against recorded pan commands the fitted model reduced tracking RMSE from 2.60 to 1.34 degrees. A single 15 mm strike produced about 497 simulated versus 699 measured rink units/s. The second arm is a mirrored simulation. Real grip loss cannot occur in this model.
+
+[players.py](players.py) contains the complete decision logic. The following revision IDs refer to the original development repository and are not needed to run the code. Predictor uses a7563c8, Striker uses 2c8dbdd, Sniper and PlannerPro use the cf0888a challengers on Striker with the recovery rule for PlannerPro. Punch combines the de5448a base with the 00344d9 decision logic. The simulated clock replaces the motor thread. Its calibrated lift and elbow offsets for a 15 mm stroke are +6.7873 and −7.7725 degrees. The pulse lasts 160 ms with a 450 ms cooldown. It requires alignment within 8 degrees and 50 rink units of clearance at each end. Only Punch uses this additional movement, so the comparison includes the motion repertoire as well as strategy.
+
+## Reading the standings
+
+Punch led on mean points (52.848%) but tied Striker 7–7 in decisive rallies. No comparison among the top five survived multiple-testing correction. The alternative scoring rule puts PlannerPro first. Treat the top five as unresolved. Static lost significantly to every moving controller. Of 3,360 paired starts, 568 were excluded (16.9%). This is a material source of uncertainty, especially for Follower.
+
+## Credits
+
+Scene and SO-101 assets exported from Cyberwave. The second virtual player, policy benchmark, calibration and physical footage are part of this project. The demo uses an original instrumental generated with Sound.
