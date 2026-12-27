@@ -1,31 +1,18 @@
 """Offline calibration exercises on two separate physical recordings."""
 
 import csv
-import numpy as np
+
 import mujoco as mj
-from league import M, ROOT, REF
+import numpy as np
+
+from fitting import fit_samples
+from league import REF, ROOT, M
 
 
 def fit_arc():
     """Fit u = c + R(sign * pan) v to paired camera and encoder samples."""
     _, pan, x, y = np.loadtxt(ROOT / "data/sweep.csv", delimiter=",", skiprows=1).T
-    best = []
-    for sign in [1, -1]:
-        a = np.radians(pan * sign)
-        c, s = np.cos(a), np.sin(a)
-        z = np.zeros_like(a)
-        mat = np.vstack([np.c_[z + 1, z, c, -s], np.c_[z, z + 1, s, c]])
-        rhs = np.r_[x, y]
-        good = np.ones(len(x), bool)
-        for _ in range(4):
-            mask = np.tile(good, 2)
-            q = np.linalg.lstsq(mat[mask], rhs[mask], rcond=None)[0]
-            with np.errstate(all="ignore"):
-                residual = (mat @ q - rhs).reshape(2, -1)
-            error = np.linalg.norm(residual, axis=0)
-            good = error < max(6, 2 * np.median(error))
-        best.append((float(np.median(error)), sign, q, int(good.sum())))
-    return min(best, key=lambda row: row[0])
+    return fit_samples(pan, x, y)
 
 
 def replay():

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark your rink · SO-101 League</title>
+<style>
+:root{font:17px/1.5 system-ui;color:#edf5ef;background:#0c1921}
+body{max-width:1040px;margin:4vh auto;padding:0 4vw} h1{font-size:clamp(29px,4vw,48px);margin:0;letter-spacing:-.04em}
+p{max-width:75ch;color:#b5c8cc} span,code{color:#99ebc5}
+canvas{width:100%;aspect-ratio:16/9;background:#152e39;cursor:crosshair;display:block;margin:14px 0;border-radius:8px}
+button,label{display:inline-block;border:none;font:inherit;font-weight:600;padding:9px 16px;color:#0c1921;background:#99ebc5;cursor:pointer;border-radius:6px}
+button:disabled{opacity:.35;cursor:default}
+#cmd{padding:12px 0;display:block;user-select:all}#now{margin-left:12px}input{max-width:100%}
+</style>
+<main>
+<span>SO-101 AIR HOCKEY LEAGUE &nbsp; / &nbsp; SETUP</span>
+<h1>Mark the playing surface</h1>
+<p>Open <code>.local/rig/ref.jpg</code>. Keep the robot on the left. Click where the straight inside edges of the rails would meet, ignoring rounded corners. This page works offline. Your image stays in the browser.</p>
+<input type="file" accept="image/jpeg" id="file" aria-label="Select your reference photo">
+<span role="status" id="now">Waiting for a 1280 × 720 photo</span>
+<canvas width="1280" height="720" aria-label="Click corners in order, upper left, lower left, lower right, upper right"></canvas>
+<button id="undo" disabled>Undo</button>
+<button id="copy" disabled>Copy command</button>
+<code id="cmd"></code>
+</main>
+<script>
+const el=id=>document.getElementById(id), canvas=document.querySelector('canvas'), g=canvas.getContext('2d')
+let image=null, points=[]
+const labels=['upper left','lower left','lower right','upper right']
+function draw(){
+  g.clearRect(0,0,1280,720)
+  if(image)g.drawImage(image,0,0)
+  g.strokeStyle='#00ffd1';g.lineWidth=3;g.beginPath()
+  points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
+  if(points.length===4)g.closePath()
+  g.stroke()
+  points.forEach(([x,y],i)=>{
+    g.beginPath();g.arc(x,y,9,0,2*Math.PI);g.fillStyle='#11272e';g.fill();g.stroke()
+    g.font='bold 24px system-ui';g.fillStyle='#00ffd1';g.fillText(String(i+1),x+13,y-10)
+  })
+  el('now').textContent=!image?'Select a 1280 × 720 photo':points.length===4?'Run this in the project directory':'Click the '+labels[points.length]+' corner'
+  el('undo').disabled=!points.length
+  el('copy').disabled=points.length!==4
+  el('cmd').textContent=points.length===4?'python play.py corners '+points.flat().join(' '):''
+}
+el('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return
+  points=[];image=null;draw()
+  const photo=await createImageBitmap(f)
+  if(photo.width!==1280 || photo.height!==720)return
+  image=photo;draw()
+}
+canvas.onclick=e=>{
+  if(!image||points.length>=4)return
+  const box=canvas.getBoundingClientRect()
+  points.push([Math.round(1280*(e.clientX-box.left)/box.width),Math.round(720*(e.clientY-box.top)/box.height)])
+  draw()
+}
+el('undo').onclick=()=>{points.pop();draw()}
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('cmd').textContent);el('now').textContent='Copied'}
+  catch{el('now').textContent='Select and copy the command below'}
+}
+</script>
+</html>
