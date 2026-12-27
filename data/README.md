@@ -17,3 +17,9 @@ The split-screen motor check compares samples 1269 through 1322 of the pan trace
 The simulation montage uses starts 74, 121, 45, 138, 98 and 103 from [games.csv](../games.csv). Each replay was checked against the recorded score, elapsed time and pulse count. The observer camera, lighting, table color and puck trail are presentation effects.
 
 The paired camera sequences from the 15 mm game start at frames 694, 3150, 2989 and 3499 (zero-based, 30 fps). Frame 2989 starts the half-speed replay. Both views use matching frame indices. The on-screen counter shows the measured pan. No manual reset is part of the selected rallies.
+
+## Camera sample in v2
+
+[vision/top.mp4](vision/top.mp4) contains only the first eight seconds of real overhead play shown in the public film, frames 694–933 of the 18:12:09 game. It is a 640 × 360, 30 fps, silent re-encode with the score strip masked. The reference is the first sample frame enlarged to 1280 × 720. The initial corner estimates use the later sweep's framing. These files are for offline use only.
+
+`python play.py sample --player Punch` uses the encoder pan and timestamps at those exact frame indices. It does not use logged puck positions to make decisions. On the development Mac, OpenCV returned a mallet center in 239/240 frames and a puck center in 232/240. Of the 231 frames with a puck center in both sources, the median difference from the original detector log was 1.06 rink units and 12 differed by more than 35 units (one puck radius). These are cross-checks against a prior detector, not labeled ground truth. Compression, registration, lighting and hands can affect results. The code does not need raw footage from the full game.
