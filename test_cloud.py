@@ -1,8 +1,9 @@
 """Offline checks. No network, controller deployment or hardware."""
 
 import unittest
+
 from cloud.build import source
-from cloud.decode import parse, decode
+from cloud.decode import decode, parse
 from players import PLAYERS
 
 
@@ -37,3 +38,54 @@ class Cloud(unittest.TestCase):
         for bad in ["2:3000:0:", "0:12:0:", "1:5000:0:", "1:13:3:", "0:3000:0:bad", ""]:
             with self.assertRaises(ValueError):
                 parse(self.line.replace("0:3000:0:", bad, 1))
+
+
+class Editor(unittest.TestCase):
+    def test_new_private_scene(self):
+        from unittest.mock import patch
+        from uuid import uuid4
+
+        from cloud.create_scene import create
+
+        workspace, env = str(uuid4()), str(uuid4())
+        twins = {}
+
+        def request(route, body=None, **kwargs):
+            if route == "environments":
+                self.assertEqual(body["visibility"], "private")
+                return {
+                    "workspace_uuid": workspace,
+                    "uuid": env,
+                    "visibility": "private",
+                }
+            if route == "twins":
+                self.assertEqual(body["environment_uuid"], env)
+                if "Wrist" in body["name"]:
+                    self.assertIn(body["attach_to_twin_uuid"], twins)
+                twin = str(uuid4())
+                twins[twin] = body
+                return {"uuid": twin, **body}
+            if route.startswith("twins/"):
+                twin = twins[route.split("/")[1]]
+                if body:
+                    self.assertTrue(body["as_home_position"])
+                    self.assertEqual(kwargs["method"], "PUT")
+                    twin["joint_states"] = {
+                        k: v["position"] for k, v in body["joint_states"].items()
+                    }
+                return twin
+            if route.endswith("primitive-textures"):
+                self.assertIn(b"image/png", body)
+                return {"attachment_id": "ice"}
+            self.assertEqual(route, f"environments/{env}/procedural-primitives/bulk")
+            parts = body["procedural_primitives"]
+            self.assertEqual(len(parts), 23)
+            self.assertEqual(sum("attach_to" in row for row in parts), 10)
+            for row in parts:
+                if "attach_to" in row:
+                    self.assertIn(row["attach_to"]["twin_uuid"], twins)
+            return body
+
+        with patch("builtins.print"):
+            result = create(workspace, "mock", request)
+        self.assertEqual(len(result["twins"]), 6)

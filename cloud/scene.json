@@ -1,0 +1,994 @@
+{
+  "twins": [
+    {
+      "name": "Red SO-101",
+      "asset_uuid": "89696429-d5d7-4243-85be-ac0d3c148044",
+      "position_x": -0.1762927729894364,
+      "position_y": -0.033558511884888745,
+      "position_z": 0.7514841479933142,
+      "rotation_w": 0.7415530484485369,
+      "rotation_x": 0.0,
+      "rotation_y": 0.0,
+      "rotation_z": 0.6708942363269206,
+      "joint_states": {
+        "_6": 0.15707963267948966,
+        "_5": -1.8449875522832055,
+        "_4": 1.656317460142619,
+        "_3": -0.3109806780875454,
+        "_2": -0.08346373286317314,
+        "_1": -0.14684186592952259
+      },
+      "fixed_base": true
+    },
+    {
+      "name": "Red Wrist",
+      "asset_uuid": "6bce0a96-860f-4fa0-994c-f78f64cc1fc3",
+      "position_x": 0.0,
+      "position_y": 0.0,
+      "position_z": 1.18,
+      "rotation_w": 1.0,
+      "rotation_x": 0.0,
+      "rotation_y": 0.0,
+      "rotation_z": 0.0,
+      "joint_states": null,
+      "attach_to_twin_uuid": "Red SO-101",
+      "attach_to_link": "gripper",
+      "attach_offset_x": -0.00864336320316969,
+      "attach_offset_y": 0.07981500218769676,
+      "attach_offset_z": 0.038045485427284156,
+      "attach_offset_rotation_w": -0.33535681418152957,
+      "attach_offset_rotation_x": 0.655613701518523,
+      "attach_offset_rotation_y": -0.5758588397060125,
+      "attach_offset_rotation_z": -0.3550958719777537,
+      "fixed_base": false
+    },
+    {
+      "name": "Red Overview",
+      "asset_uuid": "6bce0a96-860f-4fa0-994c-f78f64cc1fc3",
+      "position_x": 0.22325570640546274,
+      "position_y": -0.33400435896497743,
+      "position_z": 1.3565529243125403,
+      "rotation_w": -0.6266006256337061,
+      "rotation_x": 0.341072132412042,
+      "rotation_y": -0.31149719624533,
+      "rotation_z": -0.6277029179306474,
+      "joint_states": null,
+      "fixed_base": true
+    },
+    {
+      "name": "Blue SO-101",
+      "asset_uuid": "89696429-d5d7-4243-85be-ac0d3c148044",
+      "position_x": 0.6562927729894364,
+      "position_y": 0.03355851188488875,
+      "position_z": 0.7514841479933142,
+      "rotation_w": -0.6708942363269206,
+      "rotation_x": 0.0,
+      "rotation_y": 0.0,
+      "rotation_z": 0.7415530484485369,
+      "joint_states": {
+        "_6": 0.15707963267948966,
+        "_5": -1.8449875522832055,
+        "_4": 1.656317460142619,
+        "_3": -0.3109806780875454,
+        "_2": -0.08346373286317314,
+        "_1": -0.14684186592952259
+      },
+      "fixed_base": true
+    },
+    {
+      "name": "Blue Wrist",
+      "asset_uuid": "6bce0a96-860f-4fa0-994c-f78f64cc1fc3",
+      "position_x": 0.0,
+      "position_y": 0.0,
+      "position_z": 1.18,
+      "rotation_w": 1.0,
+      "rotation_x": 0.0,
+      "rotation_y": 0.0,
+      "rotation_z": 0.0,
+      "joint_states": null,
+      "attach_to_twin_uuid": "Blue SO-101",
+      "attach_to_link": "gripper",
+      "attach_offset_x": -0.00864336320316969,
+      "attach_offset_y": 0.07981500218769676,
+      "attach_offset_z": 0.038045485427284156,
+      "attach_offset_rotation_w": -0.33535681418152957,
+      "attach_offset_rotation_x": 0.655613701518523,
+      "attach_offset_rotation_y": -0.5758588397060125,
+      "attach_offset_rotation_z": -0.3550958719777537,
+      "fixed_base": false
+    },
+    {
+      "name": "Blue Overview",
+      "asset_uuid": "6bce0a96-860f-4fa0-994c-f78f64cc1fc3",
+      "position_x": 0.25674429359453727,
+      "position_y": 0.33400435896497743,
+      "position_z": 1.3565529243125403,
+      "rotation_w": 0.6277029179306474,
+      "rotation_x": 0.31149719624533007,
+      "rotation_y": 0.341072132412042,
+      "rotation_z": -0.6266006256337062,
+      "joint_states": null,
+      "fixed_base": true
+    }
+  ],
+  "primitives": [
+    {
+      "id": "oak-table",
+      "name": "Oak Table",
+      "parameters": {
+        "color": "#d7ae7d",
+        "depth": 0.78,
+        "width": 1.05,
+        "height": 0.04,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": 0.19,
+        "y": 0.0,
+        "z": 0.73
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "raised-support",
+      "name": "Raised Support",
+      "parameters": {
+        "color": "#373451",
+        "depth": 0.31,
+        "width": 0.506,
+        "height": 0.072,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": 0.24,
+        "y": 0.0,
+        "z": 0.786
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "rink-housing",
+      "name": "Rink Housing",
+      "parameters": {
+        "color": "#427886",
+        "depth": 0.307,
+        "width": 0.5,
+        "height": 0.078,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": 0.24,
+        "y": 0.0,
+        "z": 0.861
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "ice",
+      "name": "Ice",
+      "parameters": {
+        "color": "#f8f8ee",
+        "depth": 0.288,
+        "width": 0.48,
+        "height": 0.008,
+        "texture": {
+          "tint": false,
+          "mapping": "stretch",
+          "tile_size_m": [
+            2.0,
+            2.0
+          ],
+          "rotation_deg": 0.0
+        },
+        "material": "matte",
+        "body_type": "static",
+        "mujoco_contact": {
+          "solref": [
+            0.006,
+            0.6
+          ],
+          "friction": [
+            0.003,
+            2e-05,
+            1e-06
+          ],
+          "priority": 2
+        },
+        "friction_static": 0.003,
+        "friction_dynamic": 0.003
+      },
+      "position": {
+        "x": 0.24,
+        "y": 0.0,
+        "z": 0.904
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "far-rail",
+      "name": "Far Rail",
+      "parameters": {
+        "color": "#1098c6",
+        "depth": 0.008,
+        "width": 0.5,
+        "height": 0.024,
+        "material": "matte",
+        "body_type": "static",
+        "mujoco_contact": {
+          "solref": [
+            0.006,
+            0.6
+          ],
+          "friction": [
+            0.03,
+            2e-05,
+            1e-06
+          ],
+          "priority": 2
+        },
+        "friction_static": 0.03,
+        "friction_dynamic": 0.03
+      },
+      "position": {
+        "x": 0.24,
+        "y": 0.148,
+        "z": 0.92
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "robot-far-post",
+      "name": "Robot Far Post",
+      "parameters": {
+        "color": "#232838",
+        "depth": 0.054,
+        "width": 0.01,
+        "height": 0.024,
+        "material": "matte",
+        "body_type": "static",
+        "mujoco_contact": {
+          "solref": [
+            0.006,
+            0.6
+          ],
+          "friction": [
+            0.03,
+            2e-05,
+            1e-06
+          ],
+          "priority": 2
+        },
+        "friction_static": 0.03,
+        "friction_dynamic": 0.03
+      },
+      "position": {
+        "x": -0.005,
+        "y": 0.117,
+        "z": 0.92
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "player-far-post",
+      "name": "Player Far Post",
+      "parameters": {
+        "color": "#232838",
+        "depth": 0.054,
+        "width": 0.01,
+        "height": 0.024,
+        "material": "matte",
+        "body_type": "static",
+        "mujoco_contact": {
+          "solref": [
+            0.006,
+            0.6
+          ],
+          "friction": [
+            0.03,
+            2e-05,
+            1e-06
+          ],
+          "priority": 2
+        },
+        "friction_static": 0.03,
+        "friction_dynamic": 0.03
+      },
+      "position": {
+        "x": 0.485,
+        "y": 0.117,
+        "z": 0.92
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "near-rail",
+      "name": "Near Rail",
+      "parameters": {
+        "color": "#1098c6",
+        "depth": 0.008,
+        "width": 0.5,
+        "height": 0.024,
+        "material": "matte",
+        "body_type": "static",
+        "mujoco_contact": {
+          "solref": [
+            0.006,
+            0.6
+          ],
+          "friction": [
+            0.03,
+            2e-05,
+            1e-06
+          ],
+          "priority": 2
+        },
+        "friction_static": 0.03,
+        "friction_dynamic": 0.03
+      },
+      "position": {
+        "x": 0.24,
+        "y": -0.148,
+        "z": 0.92
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "robot-near-post",
+      "name": "Robot Near Post",
+      "parameters": {
+        "color": "#232838",
+        "depth": 0.054,
+        "width": 0.01,
+        "height": 0.024,
+        "material": "matte",
+        "body_type": "static",
+        "mujoco_contact": {
+          "solref": [
+            0.006,
+            0.6
+          ],
+          "friction": [
+            0.03,
+            2e-05,
+            1e-06
+          ],
+          "priority": 2
+        },
+        "friction_static": 0.03,
+        "friction_dynamic": 0.03
+      },
+      "position": {
+        "x": -0.005,
+        "y": -0.117,
+        "z": 0.92
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "player-near-post",
+      "name": "Player Near Post",
+      "parameters": {
+        "color": "#232838",
+        "depth": 0.054,
+        "width": 0.01,
+        "height": 0.024,
+        "material": "matte",
+        "body_type": "static",
+        "mujoco_contact": {
+          "solref": [
+            0.006,
+            0.6
+          ],
+          "friction": [
+            0.03,
+            2e-05,
+            1e-06
+          ],
+          "priority": 2
+        },
+        "friction_static": 0.03,
+        "friction_dynamic": 0.03
+      },
+      "position": {
+        "x": 0.485,
+        "y": -0.117,
+        "z": 0.92
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "red-goal",
+      "name": "Red Goal",
+      "parameters": {
+        "color": "#e31831",
+        "depth": 0.18,
+        "width": 0.011,
+        "height": 0.01,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": -0.005,
+        "y": 0.0,
+        "z": 0.927
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "blue-goal",
+      "name": "Blue Goal",
+      "parameters": {
+        "color": "#2235b5",
+        "depth": 0.18,
+        "width": 0.011,
+        "height": 0.01,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": 0.485,
+        "y": 0.0,
+        "z": 0.927
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/box",
+      "fixed_base": true
+    },
+    {
+      "id": "blue-mallet",
+      "name": "Blue Mallet",
+      "parameters": {
+        "color": "#2235b5",
+        "height": 0.012,
+        "radius": 0.03,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": 0.416119622041987,
+        "y": 7.041030692517269e-10,
+        "z": 0.9144999164309892
+      },
+      "rotation": {
+        "w": -0.021515274401466618,
+        "x": 5.287511494734865e-08,
+        "y": -7.538113988823472e-09,
+        "z": 0.9997685196921463
+      },
+      "template_key": "cyberwave/cylinder",
+      "fixed_base": true,
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Blue SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.003503132122243043,
+          "y": -0.0069450008325143585,
+          "z": -0.10210219401267899
+        },
+        "rotation": {
+          "w": 0.5981593340393072,
+          "x": -0.12281498353186314,
+          "y": 0.0926640488161479,
+          "z": 0.7864701297434756
+        }
+      }
+    },
+    {
+      "id": "blue-handle",
+      "name": "Blue Handle",
+      "parameters": {
+        "color": "#2235b5",
+        "height": 0.036,
+        "radius": 0.012,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": 0.4161196245871899,
+        "y": 3.969632400568912e-10,
+        "z": 0.9384999164309891
+      },
+      "rotation": {
+        "w": -0.021515274401466618,
+        "x": 5.287511494734865e-08,
+        "y": -7.538113988823472e-09,
+        "z": 0.9997685196921463
+      },
+      "template_key": "cyberwave/cylinder",
+      "fixed_base": true,
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Blue SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.0054789297368107726,
+          "y": 7.934005969969433e-05,
+          "z": -0.07923836102657977
+        },
+        "rotation": {
+          "w": 0.5981593340393072,
+          "x": -0.12281498353186314,
+          "y": 0.0926640488161479,
+          "z": 0.7864701297434756
+        }
+      }
+    },
+    {
+      "id": "yellow-puck",
+      "name": "Yellow Puck",
+      "parameters": {
+        "color": "#ffda00",
+        "height": 0.006,
+        "radius": 0.021,
+        "mass_kg": 0.009,
+        "material": "matte",
+        "body_type": "dynamic",
+        "mujoco_contact": {
+          "solref": [
+            0.006,
+            0.6
+          ],
+          "friction": [
+            0.003,
+            2e-05,
+            1e-06
+          ],
+          "priority": 2
+        },
+        "friction_static": 0.003,
+        "friction_dynamic": 0.003
+      },
+      "position": {
+        "x": 0.24,
+        "y": 0.0,
+        "z": 0.9113
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "template_key": "cyberwave/cylinder",
+      "fixed_base": false
+    },
+    {
+      "id": "red-mallet",
+      "name": "Red Mallet",
+      "parameters": {
+        "color": "#e31831",
+        "height": 0.012,
+        "radius": 0.03,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": 0.06388037795801302,
+        "y": -7.041030189447461e-10,
+        "z": 0.9144999164309892
+      },
+      "rotation": {
+        "w": 0.9997685196921466,
+        "x": -7.538113880176396e-09,
+        "y": -5.287511483839135e-08,
+        "z": 0.021515274401466663
+      },
+      "template_key": "cyberwave/cylinder",
+      "fixed_base": true,
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Red SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.003503132122243043,
+          "y": -0.0069450008325143585,
+          "z": -0.10210219401267899
+        },
+        "rotation": {
+          "w": 0.5981593340393072,
+          "x": -0.12281498353186314,
+          "y": 0.0926640488161479,
+          "z": 0.7864701297434756
+        }
+      }
+    },
+    {
+      "id": "red-handle",
+      "name": "Red Handle",
+      "parameters": {
+        "color": "#e31831",
+        "height": 0.036,
+        "radius": 0.012,
+        "material": "matte",
+        "body_type": "static"
+      },
+      "position": {
+        "x": 0.06388037541281015,
+        "y": -3.9696319321935736e-10,
+        "z": 0.938499916430989
+      },
+      "rotation": {
+        "w": 0.9997685196921466,
+        "x": -7.538113880176396e-09,
+        "y": -5.287511483839135e-08,
+        "z": 0.021515274401466663
+      },
+      "template_key": "cyberwave/cylinder",
+      "fixed_base": true,
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Red SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.0054789297368107726,
+          "y": 7.934005969969433e-05,
+          "z": -0.07923836102657977
+        },
+        "rotation": {
+          "w": 0.5981593340393072,
+          "x": -0.12281498353186314,
+          "y": 0.0926640488161479,
+          "z": 0.7864701297434756
+        }
+      }
+    },
+    {
+      "id": "red-bracket-shoe",
+      "name": "Red Camera Shoe",
+      "template_key": "cyberwave/box",
+      "fixed_base": true,
+      "parameters": {
+        "width": 0.028,
+        "depth": 0.014,
+        "height": 0.02,
+        "color": "#fafaf6",
+        "material": "matte",
+        "body_type": "static",
+        "disable_collision": true
+      },
+      "position": {
+        "x": 0.06225423702979536,
+        "y": -0.006901419831166152,
+        "z": 1.0063585176456498
+      },
+      "rotation": {
+        "w": 0.6149419886086775,
+        "x": 0.12478028379480173,
+        "y": -0.09000023839854619,
+        "z": -0.7734185079957021
+      },
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Red SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.004,
+          "y": 0.02,
+          "z": -0.014
+        },
+        "rotation": {
+          "w": 1.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "id": "red-bracket-web",
+      "name": "Red Camera Web",
+      "template_key": "cyberwave/box",
+      "fixed_base": true,
+      "parameters": {
+        "width": 0.02,
+        "depth": 0.048,
+        "height": 0.008,
+        "color": "#fafaf6",
+        "material": "matte",
+        "body_type": "static",
+        "disable_collision": true
+      },
+      "position": {
+        "x": 0.07779228130166363,
+        "y": -0.011593767855623929,
+        "z": 1.0217387338412312
+      },
+      "rotation": {
+        "w": 0.5689856891976856,
+        "x": 0.2645355440505888,
+        "y": -0.2676115970182212,
+        "z": -0.7312046666723688
+      },
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Red SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.004,
+          "y": 0.04,
+          "z": -0.004
+        },
+        "rotation": {
+          "w": 0.972514341332643,
+          "x": 0.23284298551241678,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "id": "red-bracket-saddle",
+      "name": "Red Camera Saddle",
+      "template_key": "cyberwave/box",
+      "fixed_base": true,
+      "parameters": {
+        "width": 0.026,
+        "depth": 0.02,
+        "height": 0.008,
+        "color": "#fafaf6",
+        "material": "matte",
+        "body_type": "static",
+        "disable_collision": true
+      },
+      "position": {
+        "x": 0.09642029374679169,
+        "y": -0.016954344154978023,
+        "z": 1.0370443332768284
+      },
+      "rotation": {
+        "w": 0.6149419886086775,
+        "x": 0.12478028379480173,
+        "y": -0.09000023839854619,
+        "z": -0.7734185079957021
+      },
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Red SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.004,
+          "y": 0.063,
+          "z": 0.005
+        },
+        "rotation": {
+          "w": 1.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "id": "blue-bracket-shoe",
+      "name": "Blue Camera Shoe",
+      "template_key": "cyberwave/box",
+      "fixed_base": true,
+      "parameters": {
+        "width": 0.028,
+        "depth": 0.014,
+        "height": 0.02,
+        "color": "#fafaf6",
+        "material": "matte",
+        "body_type": "static",
+        "disable_collision": true
+      },
+      "position": {
+        "x": 0.41774576297020466,
+        "y": 0.00690141983116618,
+        "z": 1.0063585176456498
+      },
+      "rotation": {
+        "w": 0.7734185079957022,
+        "x": 0.09000023839854632,
+        "y": 0.12478028379480169,
+        "z": 0.614941988608677
+      },
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Blue SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.004,
+          "y": 0.02,
+          "z": -0.014
+        },
+        "rotation": {
+          "w": 1.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "id": "blue-bracket-web",
+      "name": "Blue Camera Web",
+      "template_key": "cyberwave/box",
+      "fixed_base": true,
+      "parameters": {
+        "width": 0.02,
+        "depth": 0.048,
+        "height": 0.008,
+        "color": "#fafaf6",
+        "material": "matte",
+        "body_type": "static",
+        "disable_collision": true
+      },
+      "position": {
+        "x": 0.40220771869833644,
+        "y": 0.011593767855623952,
+        "z": 1.0217387338412312
+      },
+      "rotation": {
+        "w": 0.731204666672369,
+        "x": 0.26761159701822135,
+        "y": 0.2645355440505888,
+        "z": 0.568985689197685
+      },
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Blue SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.004,
+          "y": 0.04,
+          "z": -0.004
+        },
+        "rotation": {
+          "w": 0.972514341332643,
+          "x": 0.23284298551241678,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "id": "blue-bracket-saddle",
+      "name": "Blue Camera Saddle",
+      "template_key": "cyberwave/box",
+      "fixed_base": true,
+      "parameters": {
+        "width": 0.026,
+        "depth": 0.02,
+        "height": 0.008,
+        "color": "#fafaf6",
+        "material": "matte",
+        "body_type": "static",
+        "disable_collision": true
+      },
+      "position": {
+        "x": 0.38357970625320836,
+        "y": 0.016954344154978044,
+        "z": 1.0370443332768284
+      },
+      "rotation": {
+        "w": 0.7734185079957022,
+        "x": 0.09000023839854632,
+        "y": 0.12478028379480169,
+        "z": 0.614941988608677
+      },
+      "attach_to": {
+        "type": "twin_link",
+        "link": "gripper",
+        "twin_uuid": "Blue SO-101"
+      },
+      "attach_offset": {
+        "position": {
+          "x": -0.004,
+          "y": 0.063,
+          "z": 0.005
+        },
+        "rotation": {
+          "w": 1.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    }
+  ]
+}

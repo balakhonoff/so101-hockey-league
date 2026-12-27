@@ -1,9 +1,9 @@
 """Build a simulation-only Cyberwave code controller with the frozen league rules."""
 
-from pathlib import Path
-import hashlib
 import argparse
+import hashlib
 import json
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REV = "dd5333702ea5999851c3b3d75033201b0dd10c1e"

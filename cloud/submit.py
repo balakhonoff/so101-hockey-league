@@ -3,31 +3,13 @@
 import argparse
 import hashlib
 import json
-import os
-from pathlib import Path
 import time
-import urllib.request
+from pathlib import Path
 from uuid import UUID
+
 from cloud.build import source
+from cloud.client import api
 from cloud.decode import parse
-
-
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-
-def api(route, body=None):
-    req = urllib.request.Request(
-        "https://api.cyberwave.com/api/v1/" + route,
-        data=None if body is None else json.dumps(body).encode(),
-        headers={
-            "Authorization": "Bearer " + os.environ["CYBERWAVE_API_KEY"],
-            "Content-Type": "application/json",
-        },
-    )
-    with urllib.request.build_opener(NoRedirect).open(req, timeout=75) as response:
-        return json.loads(response.read() or b"{}")
 
 
 def collect(folder, base, policy, start, stop, sid):
@@ -118,46 +100,46 @@ def main():
         UUID(
             api(
                 "controller-policies",
-                dict(
-                    name=f"Air hockey {a.start} to {a.stop - 1}",
-                    workspace_uuid=api(base)["workspace_uuid"],
-                    visibility="private",
-                    controller_type="code",
-                    metadata=dict(code=code, control_rate_hz=30),
-                ),
+                {
+                    "name": f"Air hockey {a.start} to {a.stop - 1}",
+                    "workspace_uuid": api(base)["workspace_uuid"],
+                    "visibility": "private",
+                    "controller_type": "code",
+                    "metadata": {"code": code, "control_rate_hz": 30},
+                },
             )["uuid"]
         )
     )
     path = "controller-policies/" + policy
     (a.directory / "run.json").write_text(
         json.dumps(
-            dict(
-                simulation=sid,
-                policy=policy,
-                start=a.start,
-                stop=a.stop,
-                sha256=hashlib.sha256(code.encode()).hexdigest(),
-            ),
+            {
+                "simulation": sid,
+                "policy": policy,
+                "start": a.start,
+                "stop": a.stop,
+                "sha256": hashlib.sha256(code.encode()).hexdigest(),
+            },
             indent=2,
         )
     )
     try:
         api(
             path + "/execute",
-            dict(
-                twin_uuid=str(a.twin),
-                mode="simulation",
-                runtime_kind="simulation",
-                simulation_backend="mujoco",
-                confirm_live=False,
-            ),
+            {
+                "twin_uuid": str(a.twin),
+                "mode": "simulation",
+                "runtime_kind": "simulation",
+                "simulation_backend": "mujoco",
+                "confirm_live": False,
+            },
         )
         collect(a.directory, base, policy, a.start, a.stop, sid)
     finally:
         print(
             "Stopping league controller. Stop your simulation separately to end billing."
         )
-        api(path + "/stop", dict(twin_uuid=str(a.twin)))
+        api(path + "/stop", {"twin_uuid": str(a.twin)})
 
 
 if __name__ == "__main__":

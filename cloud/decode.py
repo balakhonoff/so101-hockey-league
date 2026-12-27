@@ -2,9 +2,10 @@
 
 import argparse
 import csv
+import re
 from itertools import combinations
 from pathlib import Path
-import re
+
 from players import PLAYERS
 
 MATCHES = [(l, r) for a, b in combinations(PLAYERS, 2) for l, r in [(a, b), (b, a)]]
