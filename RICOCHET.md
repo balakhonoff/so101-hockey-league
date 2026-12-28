@@ -1,4 +1,28 @@
-# Ricochet | Independent evaluation protocol
+# Ricochet | SO-101 air hockey
+
+[All scores and adjusted tests](selfplay_runs/ricochet/README.md) · [Net goals and draw rates](selfplay_runs/ricochet/effects.md) · [Four example rallies](selfplay_runs/ricochet/examples.mp4) · [Raw data](selfplay_runs/ricochet/test.csv) · [Recorded inputs](selfplay_runs/ricochet/replay.json)
+
+Ricochet beat **all seven scripted players** under the original league checks. It passed **eight of nine** comparisons in the wider test, which also included the two previous self-play networks. Pilot narrowly passed the threshold. Attack did not. These results apply to this local MuJoCo simulation on the Cyberwave-exported scene.
+
+| Rival | Wins | Losses | Net | Adjusted p |
+|:---|---:|---:|---:|---:|
+| Static | 1,011 | 21 | +990 | <0.0001 |
+| Follower | 498 | 98 | +400 | <0.0001 |
+| Predictor | 129 | 73 | +56 | 0.00031 |
+| Striker | 129 | 76 | +53 | 0.00075 |
+| Sniper | 146 | 79 | +67 | <0.0001 |
+| PlannerPro | 217 | 87 | +130 | <0.0001 |
+| Punch | 184 | 86 | +98 | <0.0001 |
+| Pilot | 80 | 54 | +26 | 0.04959 |
+| Attack | 80 | 67 | +13 | 0.2352 |
+
+Wins and losses count goals in valid rallies. Of 36,000 rallies, the paired checks excluded 4,176. Of the remaining 31,824, 28,709 (90.2%) timed out. For example, the 98-goal margin over Punch amounts to 2.91 extra goals per 100 valid rallies. Against Attack the margin was just 0.33 per 100. Ricochet had a positive net score from each seat against all seven scripts. Attack led by four when Ricochet received the opening serve or started with the stationary puck.
+
+The [high-speed check](selfplay_runs/ricochet/README.md) gave the same eight passing comparisons. Under the alternate rule of keeping valid legs of flagged pairs, all nine margins remained positive. Exclusions are substantial, especially for Follower (713 of 2,000 starts). The simulator can produce implausibly fast shots near the rails. Neither diagnostic corrects that contact model.
+
+The replay shows two wins, one loss and one draw. These four plays illustrate the controller. Use the full schedule for scoring.
+
+## Independent evaluation protocol
 
 Frozen before the first evaluation on IDs 700000 through 701999. The local MuJoCo scene, time limit, action limits, referee and seven scripts are unchanged. The agent is the frozen Attack network with an observation-only lateral planner and wide return cover. Development included the previous tests, moving starts in 300000–300624 and a prototype screen on 310000–310699. The final version uses the measured angle for a missing older command during startup.
 

@@ -4,6 +4,10 @@ This is a local simulation experiment on the exported Cyberwave model. The seven
 
 [Selected plays in slow motion](selfplay_runs/attack/examples.mp4) · [Attack scores](selfplay_runs/attack/README.md) · [Fixed control comparison](selfplay_runs/control.md) · [Fresh three-opponent test](selfplay_runs/replication/README.md)
 
+## Ricochet follow-up
+
+[The hybrid controller](RICOCHET.md) adds a short lateral search to the frozen Attack network. It passed all seven scripted comparisons and one of two neural comparisons in a separate 36,000-rally evaluation. The training descriptions below refer to the original policies.
+
 ## Results on the original league
 
 Attack led in six of seven head-to-head margins in the 600-start evaluation. It beat Punch 28–15 and PlannerPro 29–17 but trailed Predictor 13–21. Only the wins against Static and Follower survived correction across seven tests. The schedule contained 8,400 rallies. Paired checks removed 550 starts (1,100 rallies). Of the remaining 7,300 rallies, 6,736 ended in a draw.
