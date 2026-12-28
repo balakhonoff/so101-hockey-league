@@ -60,3 +60,9 @@ For a few illustrative plays at half speed, install Pillow and FFmpeg. Supply a 
 ```sh
 python selfplay_film.py .local/ricochet-test --font "/System/Library/Fonts/Supplemental/Arial Bold.ttf" --out .local/ricochet.mp4
 ```
+
+### What the control showed
+
+[All four configurations](selfplay_runs/ricochet-control/README.md) faced the same old starts against PlannerPro and Punch. The comparison retains a start only when both seats passed the league checks in all four configurations. Against Punch, the net scores were −8 with fixed play, +15 with learning, +41 with fixed play and planning, and +44 with learning and planning. Against PlannerPro they were +1, +16, +29 and +37, respectively.
+
+The larger change here came from planning. With planning already enabled, choosing plays with the network added three net goals against Punch and eight against PlannerPro. With the extra speed exclusion the corresponding changes were zero and six. These development comparisons do not establish a separate statistically significant effect of the neural component.
