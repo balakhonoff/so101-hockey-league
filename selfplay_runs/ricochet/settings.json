@@ -1,0 +1,19 @@
+{
+  "start": 700000,
+  "starts": 2000,
+  "opponents": [
+    "Static",
+    "Follower",
+    "Predictor",
+    "Striker",
+    "Sniper",
+    "PlannerPro",
+    "Punch",
+    "Pilot",
+    "Attack"
+  ],
+  "agent": "Ricochet",
+  "workers": 8,
+  "numpy": "2.2.6",
+  "mujoco": "3.3.0"
+}
