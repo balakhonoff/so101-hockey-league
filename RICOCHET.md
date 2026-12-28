@@ -66,3 +66,16 @@ python selfplay_film.py .local/ricochet-test --font "/System/Library/Fonts/Suppl
 [All four configurations](selfplay_runs/ricochet-control/README.md) faced the same old starts against PlannerPro and Punch. The comparison retains a start only when both seats passed the league checks in all four configurations. Against Punch, the net scores were −8 with fixed play, +15 with learning, +41 with fixed play and planning, and +44 with learning and planning. Against PlannerPro they were +1, +16, +29 and +37, respectively.
 
 The larger change here came from planning. With planning already enabled, choosing plays with the network added three net goals against Punch and eight against PlannerPro. With the extra speed exclusion the corresponding changes were zero and six. These development comparisons do not establish a separate statistically significant effect of the neural component.
+
+## Independent Attack replication protocol
+
+The original fixed test passed eight of nine comparisons, including the seven league scripts. Attack was the only comparison to miss the criterion. Ricochet led 80–67 with 67 positive and 53 negative pairs, adjusted p = 0.2352. This result stays in the report. The following follow-up was designed **after** that result.
+
+Keep all code, both controllers and the scoring rules from the league test. Run exactly 16,000 fresh starts against Attack only (1000000–1015999, 32,000 rallies), once, with no interim tests, pooling, adjustments to either policy or further extensions. Use a two-sided exact paired sign test on valid pairs with both a positive goal margin and more positive than negative pairs, at 0.05 for this single independent replication. Keep high-speed shots. Also report both descriptive sensitivity checks and a retrospective Holm adjustment over all ten primary p-values, retaining both Attack tests. Do not revise the nine-opponent pass count.
+
+The first comparison had 120 non-tied pairs per 2,000 starts and a sign difference of 14. For sizing only, assuming those rates repeat, 16,000 starts give a normal approximation of 3.61 standard deviations under the null scaling, or about 95% power at two-sided 0.05. The pilot estimate is noisy. A smaller true effect would have less power.
+
+```sh
+python ricochet_replication.py .local/ricochet-replication --workers 8
+python duel_report.py .local/ricochet-replication/test.csv
+```
