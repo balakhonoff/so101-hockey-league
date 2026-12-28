@@ -38,7 +38,7 @@ class RicochetTests(unittest.TestCase):
         self.assertEqual(trace(), trace())
 
     def test_replay_and_veto(self):
-        for options in (dict(weights=self.weights), dict(fixed=2)):
+        for options in ({"weights": self.weights}, {"fixed": 2}):
             checked = audit_log(Ricochet, **options)
             self.assertEqual(checked["violations"], 0)
             self.assertEqual(checked["frames"], 3578)
