@@ -34,13 +34,14 @@ def serve(i):
     return 0.24, y, -vx, vy
 
 
-def play(job, record=None):
+def play(job, record=None, *, registry=None, audit=None):
     i, left, right = job
     rng = random.Random(START + 100000 + i)
     d = mj.MjData(M)
     mj.mj_resetDataKeyframe(M, d, 0)
     d.qpos[12:14], d.qvel[12:14] = serve(i)[:2], serve(i)[2:]
-    players = [PLAYERS[name](ARC, 35, 50) for name in (left, right)]
+    registry = PLAYERS if registry is None else registry
+    players = [registry[name](ARC, 35, 50) for name in (left, right)]
     pending = deque()
     hist = deque()
     commands = [(d.ctrl[k], 0.14) for k in (0, 6)]
@@ -107,6 +108,8 @@ def play(job, record=None):
                         n = min(n, until[side] - now)
             mj.mj_step(M, d, nstep=n)
             now += n
+            if audit is not None:
+                audit(now, d)
             x, y = d.qpos[12:14]
             if d.geom_xpos[BATS[0], 2] > 0.917 or d.geom_xpos[BATS[1], 2] > 0.917:
                 invalid = "lift"
