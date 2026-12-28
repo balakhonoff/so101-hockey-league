@@ -68,7 +68,7 @@ def choose(rows):
     return selected
 
 
-def simulate(r, kind, weights):
+def simulate(r, kind, weights, registry=None):
     bot = kind(ARC, 35, 50, weights=weights)
     idx = 0 if r["left"] == "Agent" else 6
     frames = []
@@ -85,7 +85,9 @@ def simulate(r, kind, weights):
 
     result = play(
         (int(r["seed"]), r["left"], r["right"]),
-        registry=dict(PLAYERS, Agent=lambda *args: bot),
+        registry=dict(
+            PLAYERS if registry is None else registry, Agent=lambda *args: bot
+        ),
         audit=audit,
     )
     if list(map(str, result)) != [
@@ -107,14 +109,27 @@ def rink_point(x, y):
 
 def render(folder, font, out):
     settings = json.loads((folder / "settings.json").read_text())
-    cls = Attacker if settings.get("attack") else Rally
-    weights = load(folder / "net-3.npz")
+    registry = PLAYERS.copy()
+    agent_name = "Self-play RL"
+    if settings.get("agent") == "Ricochet":
+        from ricochet import Ricochet
+        from ricochet_eval import RIVALS, player
+        from ricochet_eval import weights as checkpoint
+
+        agent_name = "Ricochet"
+        cls = Ricochet
+        weights = checkpoint("Attack")
+        for name in RIVALS:
+            registry[name] = lambda *args, n=name: player(n)
+    else:
+        cls = Attacker if settings.get("attack") else Rally
+        weights = load(folder / "net-3.npz")
     with (folder / "test.csv").open() as f:
         rows = list(csv.DictReader(f))
     clips = choose(rows)
     if not clips:
         raise ValueError("No eligible rallies")
-    examples = [(r, simulate(r, cls, weights)) for r in clips]
+    examples = [(r, simulate(r, cls, weights, registry)) for r in clips]
     print(
         [(x["seed"], x["left"], x["right"], net(x), x["ms"]) for x in clips], flush=True
     )
@@ -125,7 +140,10 @@ def render(folder, font, out):
     M.vis.headlight.diffuse[:] = 0.57
     M.vis.headlight.specular[:] = 0.24
     d = mj.MjData(M)
-    label = lambda a: "Self-play RL" if a == "Agent" else a
+
+    def label(a):
+        return agent_name if a == "Agent" else a
+
     args = [
         "ffmpeg",
         "-v",
