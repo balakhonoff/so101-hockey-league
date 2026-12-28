@@ -1,0 +1,21 @@
+{
+  "out": ".local/attack-test",
+  "workers": 7,
+  "rounds": 4,
+  "games": 3000,
+  "attack": true,
+  "evaluate": ".local/attack/net-3.npz",
+  "start": 220000,
+  "starts": 600,
+  "opponents": [
+    "Static",
+    "Follower",
+    "Predictor",
+    "Striker",
+    "Sniper",
+    "PlannerPro",
+    "Punch"
+  ],
+  "numpy": "2.2.6",
+  "mujoco": "3.3.0"
+}

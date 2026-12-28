@@ -1,0 +1,11 @@
+{
+  "start": 220000,
+  "starts": 600,
+  "opponents": [
+    "PlannerPro",
+    "Punch"
+  ],
+  "fixed": 3,
+  "numpy": "2.2.6",
+  "mujoco": "3.3.0"
+}
