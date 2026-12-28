@@ -22,3 +22,41 @@ python -m unittest test_ricochet
 python ricochet_eval.py .local/ricochet-test --workers 8
 python duel_report.py .local/ricochet-test/test.csv
 ```
+
+## Where the choices come from
+
+Ricochet combines the [Attack policy](SELFPLAY.md) trained in 16,000 rallies with a small model-based search. It uses the same weights throughout evaluation. The network still selects an incoming play, permits or vetoes the guarded 15 mm stroke and selects the run-up for a slow puck. The planner only refines pan. It cannot trigger a stroke. New weights were not trained for this comparison.
+
+1. On approach, take the delayed puck track, measured pan and the previous two pan requests. Estimate the state after the 67 ms camera lag and 44 ms command lag. Estimate the current pan velocity from the last measured change and a simple motor response.
+2. Compare the learned target with 17 alternatives on the same arc. Allow a later reversal, then issue only the first command. Use five possible puck paths to allow for imperfect velocity estimates. The objective rewards forward pace and projected shots through the goal, with penalties for missed paths and large requests. Low scores fall back to the network's play.
+3. As the puck travels away, anticipate a possible wide return, allowing for a side-wall rebound. Keep the same target limits and pulse lock as Attack.
+
+The search receives no simulated body positions, future observations, opponent identity or serve ID. The referee measures the outcome and peak speed separately. The approximation in intercept.cpp does not replace the league simulator. Decisions are made at the original 30 Hz. The native helper was built with Apple Clang 21 on arm64. Results near contacts may depend on the platform and compiler.
+
+## Offline checks
+
+Run `python ricochet_review.py` with the helper built. The input is the stored overhead detection track and measured pan angles from one real game. All policies read the same trace. Their decisions cannot change later frames.
+
+| Policy | Pulse requests | Requests at least 24° from measured pan | Direction changes over 18° | Checked violations |
+|:---|---:|---:|---:|---:|
+| Punch | 35 | 62 | 61 | 0 |
+| Attack | 7 | 24 | 35 | 0 |
+| Ricochet | 9 | 31 | 47 | 0 |
+
+Over 3,578 frames, Ricochet searched 167 times and accepted a solution 107 times. With the search retained, replacing the network with fixed play changed 209 requests by more than one degree. The lead and reversal counts describe requests before the simulated servo limit. Reversals count sign changes in target minus measured pan where that difference changes by more than 18°. They do not measure physical motion. No camera or motor was connected. Grip retention, force, timing under live vision and real scoring remain unverified.
+
+## Additional analyses
+
+```sh
+python ricochet_review.py .local/ricochet-test/test.csv
+python ricochet_control.py .local/ricochet-control --run
+python ricochet_control.py .local/ricochet-control
+```
+
+The first command uses complete pairs to estimate net goals per 100 valid rallies. The control run isolates the network and lateral planning on two rivals using the old development schedule. It reuses the archived Attack and fixed-action scores. Both analyses are descriptive.
+
+For a few illustrative plays at half speed, install Pillow and FFmpeg. Supply a local font. The renderer replays the selected rallies, validates their scores, times and pulse counts, and skips pairs with flags or speeds above 3 m/s. It deliberately includes a loss and a timeout when available.
+
+```sh
+python selfplay_film.py .local/ricochet-test --font "/System/Library/Fonts/Supplemental/Arial Bold.ttf" --out .local/ricochet.mp4
+```
