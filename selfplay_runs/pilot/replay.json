@@ -1,0 +1,20 @@
+{
+  "Punch": {
+    "frames": 3578,
+    "decisions": 0,
+    "pulses": 35,
+    "violations": 0,
+    "requests_at_least_24_deg": 62,
+    "direction_changes_over_18_deg": 61,
+    "mean_abs_request_deg": 3.194
+  },
+  "Rally": {
+    "frames": 3578,
+    "decisions": 80,
+    "pulses": 9,
+    "violations": 0,
+    "requests_at_least_24_deg": 24,
+    "direction_changes_over_18_deg": 38,
+    "mean_abs_request_deg": 3.171
+  }
+}

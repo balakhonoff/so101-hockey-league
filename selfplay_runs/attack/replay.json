@@ -1,0 +1,20 @@
+{
+  "Punch": {
+    "frames": 3578,
+    "decisions": 0,
+    "pulses": 35,
+    "violations": 0,
+    "requests_at_least_24_deg": 62,
+    "direction_changes_over_18_deg": 61,
+    "mean_abs_request_deg": 3.194
+  },
+  "Attacker": {
+    "frames": 3578,
+    "decisions": 86,
+    "pulses": 7,
+    "violations": 0,
+    "requests_at_least_24_deg": 24,
+    "direction_changes_over_18_deg": 35,
+    "mean_abs_request_deg": 2.952
+  }
+}

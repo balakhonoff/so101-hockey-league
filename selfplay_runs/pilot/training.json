@@ -1,0 +1,53 @@
+{
+  "rounds": [
+    {
+      "round": 0,
+      "starts": [
+        10000,
+        12399
+      ],
+      "games": 2400,
+      "self_play": 1234,
+      "decisions": 4174,
+      "slow_choices": 0,
+      "clean_goals": 106
+    },
+    {
+      "round": 1,
+      "starts": [
+        12400,
+        14799
+      ],
+      "games": 2400,
+      "self_play": 1267,
+      "decisions": 4315,
+      "slow_choices": 0,
+      "clean_goals": 90
+    },
+    {
+      "round": 2,
+      "starts": [
+        14800,
+        17199
+      ],
+      "games": 2400,
+      "self_play": 1191,
+      "decisions": 4172,
+      "slow_choices": 0,
+      "clean_goals": 73
+    },
+    {
+      "round": 3,
+      "starts": [
+        17200,
+        19599
+      ],
+      "games": 2400,
+      "self_play": 1207,
+      "decisions": 4195,
+      "slow_choices": 0,
+      "clean_goals": 66
+    }
+  ],
+  "refit_max_weight_difference": 0.0
+}

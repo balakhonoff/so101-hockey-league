@@ -117,7 +117,14 @@ def save(path, weights):
 
 def load(path):
     with np.load(path, allow_pickle=False) as data:
-        return [data[f"w{i}"] for i in range(4)]
+        weights = [data[f"w{i}"] for i in range(4)]
+    shapes = [(13, 48), (48,), (48, len(ACTIONS)), (len(ACTIONS),)]
+    if any(
+        p.shape != shape or not np.isfinite(p).all()
+        for p, shape in zip(weights, shapes, strict=True)
+    ):
+        raise ValueError("Invalid self-play checkpoint")
+    return weights
 
 
 HEADER = [
@@ -203,6 +210,20 @@ def main():
     args = p.parse_args()
     if args.evaluate and (args.start < 200000 or args.starts < 1):
         p.error("Use fresh test starts from 200000 onward")
+    if (
+        args.workers < 1
+        or args.rounds < 1
+        or len(set(args.opponents)) != len(args.opponents)
+    ):
+        p.error("Use positive worker and round counts and unique opponents")
+    if args.evaluate:
+        settings = args.evaluate.with_name("settings.json")
+        if (
+            settings.exists()
+            and json.loads(settings.read_text()).get("attack", False) != args.attack
+        ):
+            p.error("Wrong action set for this checkpoint. Check the --attack flag.")
+        w = load(args.evaluate)
     args.out.mkdir(parents=True, exist_ok=False)
     (args.out / "settings.json").write_text(
         json.dumps(
@@ -215,7 +236,6 @@ def main():
         if not args.evaluate:
             train(pool, args.out, args.rounds, args.games, args.attack)
         else:
-            w = load(args.evaluate)
             jobs = [
                 (i, l, r, w, None, 0.0, args.attack)
                 for i in range(args.start, args.start + args.starts)

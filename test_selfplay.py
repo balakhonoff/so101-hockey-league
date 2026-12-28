@@ -87,3 +87,19 @@ class Tests(unittest.TestCase):
             self.assertEqual(scores[0][1:8], [0, 0, 0, 1, 1, 0, 0])
             with self.assertRaises(ValueError):
                 read_schedule(path, 1, 2, ["Punch"])
+
+    def test_checkpoints(self):
+        for folder, cls in [("pilot", Rally), ("attack", Attacker)]:
+            base = Path(__file__).parent / "selfplay_runs" / folder
+            weights = load(base / "net-3.npz")
+            audit = audit_log(cls, weights=weights)
+            self.assertEqual(audit["violations"], 0)
+            self.assertGreater(audit["pulses"], 0)
+            self.assertEqual(audit["frames"], 3578)
+
+    def test_bad_weights(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.npz"
+            save(path, [np.array([np.nan])] * 4)
+            with self.assertRaises(ValueError):
+                load(path)
