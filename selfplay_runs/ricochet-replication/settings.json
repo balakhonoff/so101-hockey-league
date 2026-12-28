@@ -1,0 +1,11 @@
+{
+  "start": 1000000,
+  "starts": 16000,
+  "opponents": [
+    "Attack"
+  ],
+  "agent": "Ricochet",
+  "workers": 8,
+  "numpy": "2.2.6",
+  "mujoco": "3.3.0"
+}

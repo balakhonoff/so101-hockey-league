@@ -2,7 +2,7 @@
 
 [All scores and adjusted tests](selfplay_runs/ricochet/README.md) · [Net goals and draw rates](selfplay_runs/ricochet/effects.md) · [Four example rallies](selfplay_runs/ricochet/examples.mp4) · [Raw data](selfplay_runs/ricochet/test.csv) · [Recorded inputs](selfplay_runs/ricochet/replay.json)
 
-Ricochet beat **all seven scripted players** under the original league checks. It passed **eight of nine** comparisons in the wider test, which also included the two previous self-play networks. Pilot narrowly passed the threshold. Attack did not. These results apply to this local MuJoCo simulation on the Cyberwave-exported scene.
+Ricochet beat **all seven scripted players** under the original league checks. It passed **eight of nine** comparisons in the wider test, which also included the two previous self-play networks. Pilot narrowly passed the threshold. Attack did not. The [larger independent Attack test](selfplay_runs/ricochet-replication/README.md) found no clear winner. Under a [retrospective correction across all ten comparisons](selfplay_runs/ricochet-replication/joint.md), only the seven scripted comparisons passed. These results apply to this local MuJoCo simulation on the Cyberwave-exported scene.
 
 | Rival | Wins | Losses | Net | Adjusted p |
 |:---|---:|---:|---:|---:|
@@ -97,9 +97,23 @@ The original fixed test passed eight of nine comparisons, including the seven le
 
 Keep all code, both controllers and the scoring rules from the league test. Run exactly 16,000 fresh starts against Attack only (1000000–1015999, 32,000 rallies), once, with no interim tests, pooling, adjustments to either policy or further extensions. Use a two-sided exact paired sign test on valid pairs with both a positive goal margin and more positive than negative pairs, at 0.05 for this single independent replication. Keep high-speed shots. Also report both descriptive sensitivity checks and a retrospective Holm adjustment over all ten primary p-values, retaining both Attack tests. Do not revise the nine-opponent pass count.
 
-The first comparison had 120 non-tied pairs per 2,000 starts and a sign difference of 14. For sizing only, assuming those rates repeat, 16,000 starts give a normal approximation of 3.61 standard deviations under the null scaling, or about 95% power at two-sided 0.05. The pilot estimate is noisy. A smaller true effect would have less power.
+The first comparison had 120 non-tied pairs per 2,000 starts and a sign difference of 14. For sizing only, assuming those rates repeat, 16,000 starts give a normal approximation of 3.61 standard deviations under the null scaling, or about 95% power at two-sided 0.05. The initial estimate is noisy. A smaller true effect would have less power.
 
 ```sh
 python ricochet_replication.py .local/ricochet-replication --workers 8
 python duel_report.py .local/ricochet-replication/test.csv
+```
+
+### Replication result
+
+[Follow-up scores](selfplay_runs/ricochet-replication/README.md) · [32,000 raw rows](selfplay_runs/ricochet-replication/test.csv) · [All ten comparisons](selfplay_runs/ricochet-replication/joint.md)
+
+Ricochet scored **438 wins, 459 losses and 30,941 draws** in 31,838 valid rallies against Attack. Eighty-one pairs were excluded. The paired count was 339 positive vs 363 negative starts (p = 0.3854). This reverses the small observed margin in the first test. There is no evidence of a decisive advantage in either direction. The difference of −0.066 net goals per 100 rallies is small. The speed check also showed a negative margin (412–437). Treating individual invalid legs as draws gave −23.
+
+The seat difference was much larger than the overall margin. Ricochet scored 163–283 in the first seat and 275–176 in the second. These descriptive splits include stationary starts and are a reason to keep the paired design. They do not isolate the cause of any difference.
+
+Across the original nine comparisons, Pilot narrowly passed (adjusted p = 0.04959). Including both Attack checks in a retrospective ten-test adjustment raises Pilot to 0.07438. All seven original league scripts remain below 0.001 in that check. The evidence supports recommending Ricochet against the seven scripted players in this simulator. It does not establish superiority over both earlier neural controllers or readiness for live hardware.
+
+```sh
+python ricochet_joint.py selfplay_runs/ricochet/test.csv selfplay_runs/ricochet-replication/test.csv
 ```
