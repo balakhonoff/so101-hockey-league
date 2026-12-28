@@ -12,6 +12,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from attacking import Attacker, Pressure
 from league import ARC, PLAYERS, play
 from rally_policy import ACTIONS, Rally
 
@@ -29,12 +30,14 @@ class Audit:
 
 
 def rollout(job):
-    seed, left, right, weights, rival, epsilon = job
+    seed, left, right, weights, rival, epsilon, *options = job
+    attack = bool(options and options[0])
+    policy = Attacker if attack else Rally
     registry = PLAYERS.copy()
     bots = {}
     for side, name in ((1, left), (-1, right)):
         if name in ("Agent", "Snapshot"):
-            bot = Rally(
+            bot = policy(
                 ARC,
                 35,
                 50,
@@ -44,7 +47,7 @@ def rollout(job):
             )
             bots[side] = bot
             registry[name] = lambda *args, b=bot: b
-    metrics = Audit()
+    metrics = Pressure() if attack else Audit()
     row = play((seed, left, right), registry=registry, audit=metrics)
     _, _, _, score, ms, _, invalid = row
     subject = 1 if left == "Agent" else -1
@@ -56,7 +59,12 @@ def rollout(job):
             if invalid or metrics.peak > 3.0:
                 r = -0.22 if metrics.side == side else 0.0
             for t, state, a in bot.history:
-                records.append([*state, a, r * math.exp(-0.32 * (ms / 1000.0 - t))])
+                value = (
+                    metrics.returns(t, side, score * side, ms, invalid)
+                    if attack
+                    else r * math.exp(-0.32 * (ms / 1000.0 - t))
+                )
+                records.append([*state, a, value])
     return (*row, metrics.peak, bots[subject].pulses), records
 
 
@@ -79,12 +87,12 @@ def fit(samples, seed, epochs=18):
             ids = order[begin : begin + 256]
             x = X[ids]
             w, b, u, c = params
-            h = np.tanh(x @ w + b)
-            pred = h @ u + c
+            h = np.tanh(np.dot(x, w) + b)
+            pred = np.dot(h, u) + c
             ij = np.arange(len(ids)), actions[ids]
             err = np.zeros_like(pred)
             err[ij] = (pred[ij] - y[ids]) / len(ids)
-            dh = (err @ u.T) * (1 - h * h)
+            dh = (np.dot(err, u.T)) * (1 - h * h)
             step += 1
             lr = (
                 0.003
@@ -92,10 +100,14 @@ def fit(samples, seed, epochs=18):
                 * math.sqrt(1 - 0.999**step)
                 / (1 - 0.9**step)
             )
-            for j, g in enumerate([x.T @ dh, dh.sum(0), h.T @ err, err.sum(0)]):
+            for j, g in enumerate(
+                [np.dot(x.T, dh), dh.sum(0), np.dot(h.T, err), err.sum(0)]
+            ):
                 m[j] = 0.9 * m[j] + 0.1 * g
                 v[j] = 0.999 * v[j] + 0.001 * g * g
                 params[j] -= lr * m[j] / (np.sqrt(v[j]) + 1e-8)
+    if not all(np.isfinite(v).all() for v in params):
+        raise ArithmeticError("Non-finite weights")
     return params
 
 
@@ -143,7 +155,7 @@ def collect(pool, jobs, path):
     return records
 
 
-def train(pool, out, rounds, count):
+def train(pool, out, rounds, count, attack=False):
     if count % 10 or count < 100 or rounds * count > 80000:
         raise ValueError("Use multiples of 10 and at most 80k training games")
     replay, snapshots = [], []
@@ -151,7 +163,8 @@ def train(pool, out, rounds, count):
         epsilon = 1.0 if k == 0 else max(0.20, 0.66**k)
         rng = random.Random(733 + k)
         jobs = []
-        for i in range(10000 + k * count, 10000 + (k + 1) * count):
+        first = 100000 if attack else 10000
+        for i in range(first + k * count, first + (k + 1) * count):
             opponent = (
                 "Snapshot"
                 if rng.random() < 0.5
@@ -163,7 +176,7 @@ def train(pool, out, rounds, count):
             rng.shuffle(pair)
             rival = rng.choice(snapshots) if snapshots else None
             jobs.append(
-                (i, *pair, snapshots[-1] if snapshots else None, rival, epsilon)
+                (i, *pair, snapshots[-1] if snapshots else None, rival, epsilon, attack)
             )
         records = collect(pool, jobs, out / f"train-{k}.csv")
         np.save(out / f"traces-{k}.npy", np.asarray(records))
@@ -180,6 +193,7 @@ def main():
     p.add_argument("--workers", type=int, default=7)
     p.add_argument("--rounds", type=int, default=4)
     p.add_argument("--games", type=int, default=3000)
+    p.add_argument("--attack", action="store_true")
     p.add_argument("--evaluate", type=Path)
     p.add_argument("--start", type=int, default=200000)
     p.add_argument("--starts", type=int, default=800)
@@ -199,11 +213,11 @@ def main():
     )
     with mp.Pool(args.workers) as pool:
         if not args.evaluate:
-            train(pool, args.out, args.rounds, args.games)
+            train(pool, args.out, args.rounds, args.games, args.attack)
         else:
             w = load(args.evaluate)
             jobs = [
-                (i, l, r, w, None, 0.0)
+                (i, l, r, w, None, 0.0, args.attack)
                 for i in range(args.start, args.start + args.starts)
                 for op in args.opponents
                 for l, r in [("Agent", op), (op, "Agent")]
