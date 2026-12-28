@@ -1,6 +1,5 @@
 """No camera or arm access. Exercise guards and replay a physical observation log."""
 
-import json
 import random
 import tempfile
 import unittest
@@ -8,37 +7,13 @@ from pathlib import Path
 
 import numpy as np
 
+from attacking import Attacker, Pressure
+from duel_report import read_schedule, standings
 from league import ARC, PLAYERS, play
-from players import CFG, Arc
+from players import CFG
 from rally_policy import ACTIONS, Rally
 from selfplay import Audit, fit, load, rollout, save
-
-
-def replay_log(weights=None, fixed=None):
-    with (Path(__file__).parent / "data/game.jsonl").open() as f:
-        meta = json.loads(next(f))
-        arc = Arc(meta["q"], meta["sign"], *meta["limits"])
-        policy = Rally(arc, 35, 50, weights=weights, fixed=fixed)
-        last = -1.0
-        checks = []
-        for l in f:
-            row = json.loads(l)
-            t, p, pan = row["t"], row["p"], row["pan"]
-            target = policy.update(t, p, pan)
-            checks.append(arc.lo <= target <= arc.hi)
-            if (policy.hit or {}).get("punch"):
-                y = policy.hit["y"]
-                checks += [
-                    p is not None,
-                    t > last + 0.45,
-                    arc._y[0] + CFG["edge"] < y < arc._y[-1] - CFG["edge"],
-                    abs(arc.pan_of_y(y) - pan) < CFG["near"],
-                    policy.lo < arc.xy(pan)[1] < policy.hi,
-                    abs(policy.pan_rate) < 85,
-                    abs(target - pan) <= 3.000001,
-                ]
-                last = t
-        return len(policy.history), policy.pulses, all(checks)
+from selfplay_replay import audit_log
 
 
 class Tests(unittest.TestCase):
@@ -46,13 +21,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(ACTIONS), 12)
         self.assertEqual(CFG["stroke"], 15)
         for a, (_, allow) in enumerate(ACTIONS):
-            decisions, pulses, valid = replay_log(fixed=a)
-            self.assertGreater(decisions, 0)
-            self.assertTrue(valid)
-            if not allow:
-                self.assertEqual(pulses, 0)
-            if a == 3:
-                self.assertGreater(pulses, 0)
+            for cls in (Rally, Attacker):
+                result = audit_log(cls, fixed=a)
+                self.assertEqual(result["frames"], 3578)
+                self.assertGreater(result["decisions"], 0)
+                self.assertEqual(result["violations"], 0)
+                if not allow:
+                    self.assertEqual(result["pulses"], 0)
+                if a == 3:
+                    self.assertGreater(result["pulses"], 0)
 
     def test_independence(self):
         for seed in (0, 24):
@@ -87,3 +64,26 @@ class Tests(unittest.TestCase):
             player = Rally(ARC, 35, 50, weights=load(path))
             self.assertEqual(player.select([1] + [0] * 12), 1)
             self.assertEqual(player.select([-1] + [0] * 12), 6)
+
+    def test_pressure(self):
+        ref = Pressure()
+        ref.events = [(0.6, 1, 1.0)]
+        self.assertGreater(ref.returns(0.2, 1, 0, 900, ""), 0)
+        self.assertEqual(ref.returns(0.2, -1, 0, 900, ""), 0)
+        self.assertLessEqual(ref.returns(0.2, 1, 1, 900, "exit"), 0)
+        ref.peak = 4.0
+        self.assertLessEqual(ref.returns(0.2, 1, 1, 900, ""), 0)
+
+    def test_paired_audit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.csv"
+            path.write_text(
+                "seed,left,right,score,invalid,peak_mps\n1,Agent,Punch,1,,2.4\n1,Punch,Agent,-1,,4.1\n"
+            )
+            rows = read_schedule(path, 1, 1, ["Punch"])
+            scores = standings(rows, 1, 1, ["Punch"], float("inf"))
+            self.assertEqual(scores[0][1:8], [2, 0, 0, 0, 2, 1, 0])
+            scores = standings(rows, 1, 1, ["Punch"], 3.0)
+            self.assertEqual(scores[0][1:8], [0, 0, 0, 1, 1, 0, 0])
+            with self.assertRaises(ValueError):
+                read_schedule(path, 1, 2, ["Punch"])
