@@ -46,3 +46,20 @@ class RicochetTests(unittest.TestCase):
                 self.assertEqual(checked["pulses"], 0)
             else:
                 self.assertGreater(checked["pulses"], 0)
+
+
+class EffectTests(unittest.TestCase):
+    def test_resample_starts(self):
+        from numpy.random import default_rng
+
+        from ricochet_review import effect
+
+        rng = default_rng(0)
+        # One win and a draw in every pair gives +50 per 100 rallies.
+        self.assertEqual(effect([1] * 25, rng), (50.0, 50.0, 50.0))
+        mid, low, high = effect([2, -2] * 40, rng)
+        self.assertEqual(mid, 0)
+        self.assertLess(low, 0)
+        self.assertGreater(high, 0)
+        with self.assertRaises(ValueError):
+            effect([], rng)
