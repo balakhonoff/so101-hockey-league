@@ -1,0 +1,17 @@
+{
+  "out": ".local/confirm",
+  "workers": 7,
+  "rounds": 4,
+  "games": 3000,
+  "attack": true,
+  "evaluate": "selfplay_runs/attack/net-3.npz",
+  "start": 240000,
+  "starts": 1200,
+  "opponents": [
+    "Punch",
+    "PlannerPro",
+    "Predictor"
+  ],
+  "numpy": "2.2.6",
+  "mujoco": "3.3.0"
+}

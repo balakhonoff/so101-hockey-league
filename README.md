@@ -6,6 +6,8 @@
 
 One SO-101 plays air hockey against a human. To compare strategies without asking a person to repeat the same shot thousands of times, I mirrored the arm in simulation and gave seven controllers identical starts.
 
+**Local experiment** · [Self-play with a 15 mm stroke](SELFPLAY.md) · [Held-out scores](selfplay_runs/attack/README.md) · [Fixed decision control](selfplay_runs/control.md)
+
 ## v2 · 33,600 rallies on Cyberwave
 
 **PlannerPro had the largest margin, with 553 wins and 148 losses (+405).** It finished ahead of all six opponents. Punch came second at +353, with most of its wins against Static and Follower.
