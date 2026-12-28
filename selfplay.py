@@ -133,13 +133,13 @@ HEADER = [
 ]
 
 
-def collect(pool, jobs, path):
+def collect(pool, jobs, path, runner=rollout):
     t0 = time.monotonic()
     records = []
     with path.open("x") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(HEADER)
-        for i, (row, batch) in enumerate(pool.imap(rollout, jobs, chunksize=5), 1):
+        for i, (row, batch) in enumerate(pool.imap(runner, jobs, chunksize=5), 1):
             writer.writerow(row)
             records.extend(batch)
             if i % 500 == 0 or i == len(jobs):
