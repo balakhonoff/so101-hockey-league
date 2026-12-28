@@ -1,0 +1,20 @@
+{
+  "out": ".local/validation",
+  "workers": 7,
+  "rounds": 4,
+  "games": 3000,
+  "evaluate": ".local/pilot/net-3.npz",
+  "start": 200000,
+  "starts": 400,
+  "opponents": [
+    "Static",
+    "Follower",
+    "Predictor",
+    "Striker",
+    "Sniper",
+    "PlannerPro",
+    "Punch"
+  ],
+  "numpy": "2.2.6",
+  "mujoco": "3.3.0"
+}
