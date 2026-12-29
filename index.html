@@ -69,7 +69,7 @@ tbody th{font-size:16px;font-weight:650}
 </head>
 <body>
 <main>
-<header><h1>SO-101 Air Hockey League</h1><nav aria-label="Project"><a href="#head-to-head">Head-to-head ↓</a><a href="https://github.com/balakhonoff/so101-hockey-league">Code &amp; README ↗</a></nav></header>
+<header><h1>SO-101 Air Hockey League</h1><nav aria-label="Project"><a href="#ricochet">Ricochet RL ↓</a><a href="#head-to-head">Head-to-head ↓</a><a href="https://github.com/balakhonoff/so101-hockey-league">Code &amp; README ↗</a></nav></header>
 <video controls playsinline preload="metadata" poster="media/cover.jpg" aria-label="Robot air hockey demonstration with English titles and instrumental music">
 <source src="media/demo.mp4" type="video/mp4">
 <a href="media/demo.mp4">Download the video</a>
@@ -173,6 +173,19 @@ tbody th{font-size:16px;font-weight:650}
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/results/README.md">Read the cloud study</a>
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/cloud/README.md">Build the Cyberwave scene</a>
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/ROBOT.md">Set up a real SO-101</a>
+</nav>
+</section>
+<section id="ricochet" aria-labelledby="rl-title">
+<h2 id="rl-title"><span>Ricochet</span> · from self-play to my table</h2>
+<p>I trained a small network in 16,000 rallies and gave it a planner for rebounds. In a separate local MuJoCo test on the Cyberwave scene it beat all seven scripted players, including PlannerPro (217–87) and Punch (184–86).</p>
+<video controls playsinline preload="metadata" aria-label="Four simulated Ricochet rallies in slow motion" src="selfplay_runs/ricochet/examples.mp4"></video>
+<p><b>SIMULATION</b> Four rallies in slow motion. Two wins, one loss and a draw.</p>
+<h3>Then I played against it</h3>
+<p>The same network ran on my real SO-101 for 151 seconds. It felt a little smarter than my old bot. What stood out was the defense. The forward jab only fired twice, so most of the time I was trying to beat its positioning.</p>
+<nav aria-label="Ricochet experiment">
+<a href="https://github.com/balakhonoff/so101-hockey-league/tree/main/selfplay_runs/real">Replay the real decisions</a>
+<a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/RICOCHET.md">See all nine matchups</a>
+<a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/SELFPLAY.md">Train the network</a>
 </nav>
 </section>
 </main>

@@ -2,6 +2,12 @@
 
 [All scores and adjusted tests](selfplay_runs/ricochet/README.md) · [Net goals and draw rates](selfplay_runs/ricochet/effects.md) · [Four example rallies](selfplay_runs/ricochet/examples.mp4) · [Raw data](selfplay_runs/ricochet/test.csv) · [Recorded inputs](selfplay_runs/ricochet/replay.json)
 
+**[Play back the real SO-101 session](selfplay_runs/real/README.md)** · [Train the network](SELFPLAY.md) · [Watch the simulation](https://balakhonoff.github.io/so101-hockey-league/#ricochet)
+
+I took this controller to the table with the same weights. The defense was my favorite part. It felt smarter than the previous bot, even though I barely saw it jab. The real round ran for 151 seconds. The scores below come from simulation.
+
+## Head-to-head in local MuJoCo
+
 Ricochet beat **all seven scripted players** under the original league checks. It passed **eight of nine** comparisons in the wider test, which also included the two previous self-play networks. Pilot narrowly passed the threshold. Attack did not. The [larger independent Attack test](selfplay_runs/ricochet-replication/README.md) found no clear winner. Under a [retrospective correction across all ten comparisons](selfplay_runs/ricochet-replication/joint.md), only the seven scripted comparisons passed. These results apply to this local MuJoCo simulation on the Cyberwave-exported scene.
 
 | Rival | Wins | Losses | Net | Adjusted p |

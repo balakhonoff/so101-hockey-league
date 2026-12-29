@@ -6,7 +6,13 @@
 
 One SO-101 plays air hockey against a human. To compare strategies without asking a person to repeat the same shot thousands of times, I mirrored the arm in simulation and gave seven controllers identical starts.
 
-**Local experiment** · [Self-play with a 15 mm stroke](SELFPLAY.md) · [Held-out scores](selfplay_runs/attack/README.md) · [Fixed decision control](selfplay_runs/control.md)
+## Ricochet · from self-play to my table
+
+I trained a small network in 16,000 simulated rallies, added a planner for bank shots and played against it on my SO-101. **The defense felt smarter than my old bot.** The little forward jab only fired twice in 151 seconds, so most of the game came down to positioning.
+
+Ricochet beat all seven scripted opponents in a separate 36,000-rally local MuJoCo study using the Cyberwave scene. The same weights then ran on the real arm. You can replay every decision from my game without a robot.
+
+**[Replay the real game](selfplay_runs/real/README.md)** · [Watch four simulated rallies](https://balakhonoff.github.io/so101-hockey-league/#ricochet) · [Head-to-head results](RICOCHET.md) · [Train the network](SELFPLAY.md)
 
 ## v2 · 33,600 rallies on Cyberwave
 
