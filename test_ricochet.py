@@ -63,3 +63,18 @@ class EffectTests(unittest.TestCase):
         self.assertGreater(high, 0)
         with self.assertRaises(ValueError):
             effect([], rng)
+
+
+@unittest.skipUnless(LIBRARY.is_file(), "Build .local/intercept.so per RICOCHET.md")
+class HardwareReplayTests(unittest.TestCase):
+    def test_recorded_decisions(self):
+        from ricochet_real import replay
+
+        result = replay()
+        self.assertEqual(result["frames"], 4488)
+        self.assertEqual(result["tracked_targets"], 4371)
+        self.assertLess(result["max_target_error_deg"], 0.001)
+        self.assertEqual(result["request_mismatches"], 0)
+        self.assertEqual(result["recorded_requests"], 10)
+        self.assertEqual(result["recorded_starts"], 2)
+        self.assertEqual(result["recorded_full_commands"], 2)

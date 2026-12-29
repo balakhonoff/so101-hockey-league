@@ -1,4 +1,4 @@
-"""Simulation-only guarded self-play policy with a short pan lookahead."""
+"""Guarded self-play policy with a short pan lookahead."""
 
 import ctypes as ct
 import math
