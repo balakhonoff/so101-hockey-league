@@ -34,7 +34,7 @@ def summary(path):
     rng = np.random.default_rng(710)
     passed = []
     lines = [
-        "# Ricochet | Magnitude of the advantage",
+        "# Ricochet RL | Magnitude of the advantage",
         "",
         "A goal ends a rally. A timeout counts as a draw. Net goals per 100 valid rallies include draws in the denominator. The 95% intervals describe each opponent separately. They use 20,000 bootstrap resamples of whole valid starts, preserving both seats. Use the [adjusted tests](README.md) for the nine-opponent conclusion.",
         "",
@@ -90,7 +90,7 @@ def replay():
     return {
         "Punch": audit_log(PunchPolicy),
         "Attack": audit_log(Attacker, weights=network),
-        "Ricochet": audit_log(Ricochet, weights=network),
+        "Ricochet RL": audit_log(Ricochet, weights=network),
         "lookahead_calls": player.searches,
         "accepted_solutions": player.accepted,
         "frames_over_one_degree_from_fixed_play": changes,

@@ -4,7 +4,7 @@ This is a local simulation experiment on the exported Cyberwave model. The seven
 
 [Selected plays in slow motion](selfplay_runs/attack/examples.mp4) · [Attack scores](selfplay_runs/attack/README.md) · [Fixed control comparison](selfplay_runs/control.md) · [Fresh three-opponent test](selfplay_runs/replication/README.md)
 
-## Ricochet follow-up
+## Ricochet RL follow-up
 
 [The hybrid controller](RICOCHET.md) adds a short lateral search to the frozen Attack network. It passed all seven scripted comparisons and one of two neural comparisons in a separate 36,000-rally evaluation. The training descriptions below refer to the original policies.
 

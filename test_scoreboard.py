@@ -5,7 +5,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from report import analyze
+from report import analyze, rl_scores
 
 ROOT = Path(__file__).parent
 
@@ -47,9 +47,19 @@ class Scoreboards(unittest.TestCase):
 
     def test_published_views(self):
         self.assertEqual(self.text, self.path.with_suffix(".md").read_text())
+        rl = rl_scores(ROOT)
+        self.assertEqual(rl["PlannerPro"], (217, 87, 3182))
+        self.assertEqual(rl["Punch"], (184, 86, 3094))
+        order, scores = self.board.comparison(rl)
+        self.assertEqual(len(order), 8)
+        self.assertEqual(len(scores), 56)
+        for name, (w, l, d) in rl.items():
+            self.assertGreater(w, l)
+            self.assertEqual(scores[name, "Ricochet RL"], (l, w, d))
+        self.assertEqual(len(self.board.scores), 42)
         for path, table in [
-            ("README.md", self.board.markdown()),
-            ("index.html", self.board.html()),
+            ("README.md", self.board.markdown(rl)),
+            ("index.html", self.board.html(rl)),
         ]:
             fragment = (
                 (ROOT / path)

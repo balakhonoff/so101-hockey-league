@@ -6,13 +6,13 @@
 
 One SO-101 plays air hockey against a human. To compare strategies without asking a person to repeat the same shot thousands of times, I mirrored the arm in simulation and gave seven controllers identical starts.
 
-## Ricochet · from self-play to my table
+## Ricochet RL · from self-play to my table
 
 I trained a small network in 16,000 simulated rallies, added a planner for bank shots and played against it on my SO-101. **The defense felt smarter than my old bot.** The little forward jab only fired twice in 151 seconds, so most of the game came down to positioning.
 
-Ricochet beat all seven scripted opponents in a separate 36,000-rally local MuJoCo study using the Cyberwave scene. The same weights then ran on the real arm. You can replay every decision from my game without a robot.
+Ricochet RL beat all seven scripted opponents in a separate 36,000-rally local MuJoCo study using the Cyberwave scene. The same weights then ran on the real arm. You can replay every decision from my game without a robot.
 
-**[Replay the real game](selfplay_runs/real/README.md)** · [Watch four simulated rallies](https://balakhonoff.github.io/so101-hockey-league/#ricochet) · [Head-to-head results](RICOCHET.md) · [Train the network](SELFPLAY.md)
+**[Replay the real game](selfplay_runs/real/README.md)** · [Watch four simulated rallies](https://balakhonoff.github.io/so101-hockey-league/#ricochet) · [Head-to-head table](#head-to-head) · [Full RL study](RICOCHET.md) · [Train the network](SELFPLAY.md)
 
 ## v2 · 33,600 rallies on Cyberwave
 
@@ -31,24 +31,41 @@ Ricochet beat all seven scripted opponents in a separate 36,000-rally local MuJo
 | Follower | Follows the puck's current position | 451 | 567 | **-116** | 5,856 |
 | Static | Holds the center of the goal | 100 | 1,747 | **-1,647** | 6,649 |
 
+## Ricochet RL vs the seven league players
+
+Each row counts wins and losses for **Ricochet RL** in local MuJoCo. The cloud standings above use a separate schedule.
+
+| Opponent | Wins | Losses | Difference | Draws |
+|:---|---:|---:|---:|---:|
+| PlannerPro | 217 | 87 | **+130** | 3,182 |
+| Punch | 184 | 86 | **+98** | 3,094 |
+| Sniper | 146 | 79 | **+67** | 3,245 |
+| Predictor | 129 | 73 | **+56** | 3,294 |
+| Striker | 129 | 76 | **+53** | 3,273 |
+| Follower | 498 | 98 | **+400** | 1,978 |
+| Static | 1,011 | 21 | **+990** | 2,962 |
+
 ## Head-to-head
+
+Ricochet RL row and column · local MuJoCo (4,000 rallies scheduled per pairing). All other pairings · Cyberwave cloud (1,600 each).
 
 Read across a row. Each cell shows **wins–losses** against the column opponent. Bold scores mark a winning record. Draws are omitted.
 
-| Strategy | PlannerPro | Punch | Sniper | Predictor | Striker | Follower | Static |
-|:---|---:|---:|---:|---:|---:|---:|---:|
-| PlannerPro | — | **42–25** | **30–28** | **27–21** | **31–27** | **126–36** | **297–11** |
-| Punch | 25–42 | — | 27–33 | 25–29 | 30–31 | **123–42** | **313–13** |
-| Sniper | 28–30 | **33–27** | — | 25–25 | **31–28** | **89–39** | **294–11** |
-| Predictor | 21–27 | **29–25** | 25–25 | — | 25–26 | **92–31** | **284–8** |
-| Striker | 27–31 | **31–30** | 28–31 | **26–25** | — | **91–38** | **294–11** |
-| Follower | 36–126 | 42–123 | 39–89 | 31–92 | 38–91 | — | **265–46** |
-| Static | 11–297 | 13–313 | 11–294 | 8–284 | 11–294 | 46–265 | — |
+| Strategy | Ricochet RL | PlannerPro | Punch | Sniper | Predictor | Striker | Follower | Static |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ricochet RL | — | **217–87** | **184–86** | **146–79** | **129–73** | **129–76** | **498–98** | **1011–21** |
+| PlannerPro | 87–217 | — | **42–25** | **30–28** | **27–21** | **31–27** | **126–36** | **297–11** |
+| Punch | 86–184 | 25–42 | — | 27–33 | 25–29 | 30–31 | **123–42** | **313–13** |
+| Sniper | 79–146 | 28–30 | **33–27** | — | 25–25 | **31–28** | **89–39** | **294–11** |
+| Predictor | 73–129 | 21–27 | **29–25** | 25–25 | — | 25–26 | **92–31** | **284–8** |
+| Striker | 76–129 | 27–31 | **31–30** | 28–31 | **26–25** | — | **91–38** | **294–11** |
+| Follower | 98–498 | 36–126 | 42–123 | 39–89 | 31–92 | 38–91 | — | **265–46** |
+| Static | 21–1011 | 11–297 | 13–313 | 11–294 | 8–284 | 11–294 | 46–265 | — |
 <!-- /scoreboard -->
 
 [Explore the scores and draws](https://balakhonoff.github.io/so101-hockey-league/#head-to-head)
 
-The tables include 27,530 rallies after paired physics checks. Draws contribute zero to the difference. Totals reflect different numbers of valid rallies. All five leaders beat Follower and Static in the statistical tests. No difference within the top five was statistically significant after correction for 21 comparisons.
+The cloud tournament includes 27,530 rallies after paired physics checks. Draws contribute zero to the difference. Totals reflect different numbers of valid rallies. All five leaders beat Follower and Static in the statistical tests. No difference within the top five was statistically significant after correction for 21 comparisons.
 
 [Read the findings](results/README.md) · [All 21 matchups](results/replication.md) · [Cloud CSV](results/replication.csv) · [Reproduce the run](cloud/README.md) · [Timing vs Mac](results/performance.md)
 

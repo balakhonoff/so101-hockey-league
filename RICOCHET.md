@@ -1,4 +1,4 @@
-# Ricochet | SO-101 air hockey
+# Ricochet RL | SO-101 air hockey
 
 [All scores and adjusted tests](selfplay_runs/ricochet/README.md) · [Net goals and draw rates](selfplay_runs/ricochet/effects.md) · [Four example rallies](selfplay_runs/ricochet/examples.mp4) · [Raw data](selfplay_runs/ricochet/test.csv) · [Recorded inputs](selfplay_runs/ricochet/replay.json)
 
@@ -8,7 +8,7 @@ I took this controller to the table with the same weights. The defense was my fa
 
 ## Head-to-head in local MuJoCo
 
-Ricochet beat **all seven scripted players** under the original league checks. It passed **eight of nine** comparisons in the wider test, which also included the two previous self-play networks. Pilot narrowly passed the threshold. Attack did not. The [larger independent Attack test](selfplay_runs/ricochet-replication/README.md) found no clear winner. Under a [retrospective correction across all ten comparisons](selfplay_runs/ricochet-replication/joint.md), only the seven scripted comparisons passed. These results apply to this local MuJoCo simulation on the Cyberwave-exported scene.
+Ricochet RL beat **all seven scripted players** under the original league checks. It passed **eight of nine** comparisons in the wider test, which also included the two previous self-play networks. Pilot narrowly passed the threshold. Attack did not. The [larger independent Attack test](selfplay_runs/ricochet-replication/README.md) found no clear winner. Under a [retrospective correction across all ten comparisons](selfplay_runs/ricochet-replication/joint.md), only the seven scripted comparisons passed. These results apply to this local MuJoCo simulation on the Cyberwave-exported scene.
 
 | Rival | Wins | Losses | Net | Adjusted p |
 |:---|---:|---:|---:|---:|
@@ -22,7 +22,7 @@ Ricochet beat **all seven scripted players** under the original league checks. I
 | Pilot | 80 | 54 | +26 | 0.04959 |
 | Attack | 80 | 67 | +13 | 0.2352 |
 
-Wins and losses count goals in valid rallies. Of 36,000 rallies, the paired checks excluded 4,176. Of the remaining 31,824, 28,709 (90.2%) timed out. For example, the 98-goal margin over Punch amounts to 2.91 extra goals per 100 valid rallies. Against Attack the margin was just 0.33 per 100. Ricochet had a positive net score from each seat against all seven scripts. Attack led by four when Ricochet received the opening serve or started with the stationary puck.
+Wins and losses count goals in valid rallies. Of 36,000 rallies, the paired checks excluded 4,176. Of the remaining 31,824, 28,709 (90.2%) timed out. For example, the 98-goal margin over Punch amounts to 2.91 extra goals per 100 valid rallies. Against Attack the margin was just 0.33 per 100. Ricochet RL had a positive net score from each seat against all seven scripts. Attack led by four when Ricochet RL received the opening serve or started with the stationary puck.
 
 The [high-speed check](selfplay_runs/ricochet/README.md) gave the same eight passing comparisons. Under the alternate rule of keeping valid legs of flagged pairs, all nine margins remained positive. Exclusions are substantial, especially for Follower (713 of 2,000 starts). The simulator can produce implausibly fast shots near the rails. Neither diagnostic corrects that contact model.
 
@@ -36,7 +36,7 @@ Frozen before the first evaluation on IDs 700000 through 701999. The local MuJoC
 
 Use all 2,000 new starts per rival with the original mix of serves. Play each twice with seats swapped. Test the seven league scripts plus both previous frozen neural policies (Pilot and Attack), for 36,000 rallies. No interim tests, early stopping, replacements or additional starts. Publish the entire schedule regardless of outcome.
 
-A flagged exit, lift or physics issue removes both legs of that matchup for that start. Keep fast pucks in the primary evaluation. Count wins, losses and draws from Ricochet's perspective. For each rival, sum scores within each pair, omit zero sums from the exact two-sided sign test and apply Holm adjustment to the nine p-values. Success requires more wins than losses, more positive than negative pairs and adjusted p below 0.05 **for each rival**. This accounts for shared starts between seats and controls the family-wise error rate across opponents.
+A flagged exit, lift or physics issue removes both legs of that matchup for that start. Keep fast pucks in the primary evaluation. Count wins, losses and draws from Ricochet RL's perspective. For each rival, sum scores within each pair, omit zero sums from the exact two-sided sign test and apply Holm adjustment to the nine p-values. Success requires more wins than losses, more positive than negative pairs and adjusted p below 0.05 **for each rival**. This accounts for shared starts between seats and controls the family-wise error rate across opponents.
 
 Report two descriptive checks. First, count an invalid leg as a draw while retaining its counterpart. Second, exclude pairs where either leg has a sampled peak puck speed above 3 m/s. Neither check changes the primary result.
 
@@ -55,7 +55,7 @@ python duel_report.py .local/ricochet-test/test.csv
 
 ## Where the choices come from
 
-Ricochet combines the [Attack policy](SELFPLAY.md) trained in 16,000 rallies with a small model-based search. It uses the same weights throughout evaluation. The network still selects an incoming play, permits or vetoes the guarded 15 mm stroke and selects the run-up for a slow puck. The planner only refines pan. It cannot trigger a stroke. New weights were not trained for this comparison.
+Ricochet RL combines the [Attack policy](SELFPLAY.md) trained in 16,000 rallies with a small model-based search. It uses the same weights throughout evaluation. The network still selects an incoming play, permits or vetoes the guarded 15 mm stroke and selects the run-up for a slow puck. The planner only refines pan. It cannot trigger a stroke. New weights were not trained for this comparison.
 
 1. On approach, take the delayed puck track, measured pan and the previous two pan requests. Estimate the state after the 67 ms camera lag and 44 ms command lag. Estimate the current pan velocity from the last measured change and a simple motor response.
 2. Compare the learned target with 17 alternatives on the same arc. Allow a later reversal, then issue only the first command. Use five possible puck paths to allow for imperfect velocity estimates. The objective rewards forward pace and projected shots through the goal, with penalties for missed paths and large requests. Low scores fall back to the network's play.
@@ -71,9 +71,9 @@ Run `python ricochet_review.py` with the helper built. The input is the stored o
 |:---|---:|---:|---:|---:|
 | Punch | 35 | 62 | 61 | 0 |
 | Attack | 7 | 24 | 35 | 0 |
-| Ricochet | 9 | 31 | 47 | 0 |
+| Ricochet RL | 9 | 31 | 47 | 0 |
 
-Over 3,578 frames, Ricochet searched 167 times and accepted a solution 107 times. With the search retained, replacing the network with fixed play changed 209 requests by more than one degree. The lead and reversal counts describe requests before the simulated servo limit. Reversals count sign changes in target minus measured pan where that difference changes by more than 18°. They do not measure physical motion. No camera or motor was connected. Grip retention, force, timing under live vision and real scoring remain unverified.
+Over 3,578 frames, Ricochet RL searched 167 times and accepted a solution 107 times. With the search retained, replacing the network with fixed play changed 209 requests by more than one degree. The lead and reversal counts describe requests before the simulated servo limit. Reversals count sign changes in target minus measured pan where that difference changes by more than 18°. They do not measure physical motion. No camera or motor was connected. Grip retention, force, timing under live vision and real scoring remain unverified.
 
 ## Additional analyses
 
@@ -99,7 +99,7 @@ The larger change here came from planning. With planning already enabled, choosi
 
 ## Independent Attack replication protocol
 
-The original fixed test passed eight of nine comparisons, including the seven league scripts. Attack was the only comparison to miss the criterion. Ricochet led 80–67 with 67 positive and 53 negative pairs, adjusted p = 0.2352. This result stays in the report. The following follow-up was designed **after** that result.
+The original fixed test passed eight of nine comparisons, including the seven league scripts. Attack was the only comparison to miss the criterion. Ricochet RL led 80–67 with 67 positive and 53 negative pairs, adjusted p = 0.2352. This result stays in the report. The following follow-up was designed **after** that result.
 
 Keep all code, both controllers and the scoring rules from the league test. Run exactly 16,000 fresh starts against Attack only (1000000–1015999, 32,000 rallies), once, with no interim tests, pooling, adjustments to either policy or further extensions. Use a two-sided exact paired sign test on valid pairs with both a positive goal margin and more positive than negative pairs, at 0.05 for this single independent replication. Keep high-speed shots. Also report both descriptive sensitivity checks and a retrospective Holm adjustment over all ten primary p-values, retaining both Attack tests. Do not revise the nine-opponent pass count.
 
@@ -114,11 +114,11 @@ python duel_report.py .local/ricochet-replication/test.csv
 
 [Follow-up scores](selfplay_runs/ricochet-replication/README.md) · [32,000 raw rows](selfplay_runs/ricochet-replication/test.csv) · [All ten comparisons](selfplay_runs/ricochet-replication/joint.md)
 
-Ricochet scored **438 wins, 459 losses and 30,941 draws** in 31,838 valid rallies against Attack. Eighty-one pairs were excluded. The paired count was 339 positive vs 363 negative starts (p = 0.3854). This reverses the small observed margin in the first test. There is no evidence of a decisive advantage in either direction. The difference of −0.066 net goals per 100 rallies is small. The speed check also showed a negative margin (412–437). Treating individual invalid legs as draws gave −23.
+Ricochet RL scored **438 wins, 459 losses and 30,941 draws** in 31,838 valid rallies against Attack. Eighty-one pairs were excluded. The paired count was 339 positive vs 363 negative starts (p = 0.3854). This reverses the small observed margin in the first test. There is no evidence of a decisive advantage in either direction. The difference of −0.066 net goals per 100 rallies is small. The speed check also showed a negative margin (412–437). Treating individual invalid legs as draws gave −23.
 
-The seat difference was much larger than the overall margin. Ricochet scored 163–283 in the first seat and 275–176 in the second. These descriptive splits include stationary starts and are a reason to keep the paired design. They do not isolate the cause of any difference.
+The seat difference was much larger than the overall margin. Ricochet RL scored 163–283 in the first seat and 275–176 in the second. These descriptive splits include stationary starts and are a reason to keep the paired design. They do not isolate the cause of any difference.
 
-Across the original nine comparisons, Pilot narrowly passed (adjusted p = 0.04959). Including both Attack checks in a retrospective ten-test adjustment raises Pilot to 0.07438. All seven original league scripts remain below 0.001 in that check. The evidence supports recommending Ricochet against the seven scripted players in this simulator. It does not establish superiority over both earlier neural controllers or readiness for live hardware.
+Across the original nine comparisons, Pilot narrowly passed (adjusted p = 0.04959). Including both Attack checks in a retrospective ten-test adjustment raises Pilot to 0.07438. All seven original league scripts remain below 0.001 in that check. The evidence supports recommending Ricochet RL against the seven scripted players in this simulator. It does not establish superiority over both earlier neural controllers or readiness for live hardware.
 
 ```sh
 python ricochet_joint.py selfplay_runs/ricochet/test.csv selfplay_runs/ricochet-replication/test.csv

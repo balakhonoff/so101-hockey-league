@@ -1,4 +1,4 @@
-# Playing against Ricochet on the real SO-101
+# Playing against Ricochet RL on the real SO-101
 
 I liked playing against this one. It felt a little smarter than my old bot, especially on defense. The forward jab barely showed up, so what I really enjoyed was trying to get the puck past it.
 

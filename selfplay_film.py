@@ -116,7 +116,7 @@ def render(folder, font, out):
         from ricochet_eval import RIVALS, player
         from ricochet_eval import weights as checkpoint
 
-        agent_name = "Ricochet"
+        agent_name = "Ricochet RL"
         cls = Ricochet
         weights = checkpoint("Attack")
         for name in RIVALS:

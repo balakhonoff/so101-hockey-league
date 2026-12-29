@@ -105,12 +105,22 @@ def report(path, starts, start=0):
     return analyze(path, starts, start)[0]
 
 
+def rl_scores(root):
+    from duel_report import read_schedule, standings
+
+    rivals = [*PLAYERS, "Pilot", "Attack"]
+    rows = read_schedule(root / "selfplay_runs/ricochet/test.csv", 700000, 2000, rivals)
+    results = standings(rows, 700000, 2000, rivals, math.inf)
+    return {name: (w, l, d) for name, w, l, d, *_ in results if name in PLAYERS}
+
+
 def publish_cloud(root):
-    """Rebuild the published scoreboards only from the archived cloud schedule."""
+    """Rebuild the published scoreboards from the separate archived schedules."""
     path = root / "results/replication.csv"
     text, board = analyze(path, 800, 160)
     path.with_suffix(".md").write_text(text)
-    for name, table in [("README.md", board.markdown()), ("index.html", board.html())]:
+    rl = rl_scores(root)
+    for name, table in [("README.md", board.markdown(rl)), ("index.html", board.html(rl))]:
         file = root / name
         before, rest = file.read_text().split("<!-- scoreboard -->")
         _, after = rest.split("<!-- /scoreboard -->")

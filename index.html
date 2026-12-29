@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a101d">
 <title>SO-101 Air Hockey League | 54-second demo</title>
-<meta name="description" content="Watch a real SO-101 play air hockey, then compare seven strategies across 33,600 simulated rallies on Cyberwave.">
+<meta name="description" content="Watch a real SO-101 play air hockey, then compare seven scripted strategies and Ricochet RL in head-to-head simulations.">
 <meta property="og:image" content="https://balakhonoff.github.io/so101-hockey-league/media/cover.jpg">
 <meta property="og:title" content="SO-101 Air Hockey League">
 <style>
@@ -51,7 +51,14 @@ tbody th{font-size:16px;font-weight:650}
 .tie{color:#d7e1ee;background:#253149}
 .self{color:#70829a}
 #matchup{display:block;font-variant-numeric:tabular-nums;padding:14px 10px;margin:8px 0 24px;color:#97eafa;background:#101d30;border-radius:6px}
-#standings{scroll-margin-top:14px}
+#standings,#rl-results{scroll-margin-top:14px}
+.duels .diff,.matrix thead th:nth-child(2),.matrix tbody tr:first-child th{color:#c0fc45}
+.duels .diff{font-weight:700}
+.matrix tbody tr:first-child td{border-bottom:2px solid #8fc142}
+.matrix tbody td:nth-child(2){border-right:2px solid #8fc142}
+@media(max-width:570px){
+  .duels :is(th,td){font-size:clamp(11px,3.3vw,15px);padding:10px 3px}
+}
 @media(max-width:730px){
   .standings{font-size:14px}
   .standings th,.standings td{padding:10px 5px}
@@ -69,7 +76,7 @@ tbody th{font-size:16px;font-weight:650}
 </head>
 <body>
 <main>
-<header><h1>SO-101 Air Hockey League</h1><nav aria-label="Project"><a href="#ricochet">Ricochet RL ↓</a><a href="#head-to-head">Head-to-head ↓</a><a href="https://github.com/balakhonoff/so101-hockey-league">Code &amp; README ↗</a></nav></header>
+<header><h1>SO-101 Air Hockey League</h1><nav aria-label="Project"><a href="#rl-results">Ricochet RL ↓</a><a href="#head-to-head">Head-to-head ↓</a><a href="#ricochet">RL video ↓</a><a href="https://github.com/balakhonoff/so101-hockey-league">Code &amp; README ↗</a></nav></header>
 <video controls playsinline preload="metadata" poster="media/cover.jpg" aria-label="Robot air hockey demonstration with English titles and instrumental music">
 <source src="media/demo.mp4" type="video/mp4">
 <a href="media/demo.mp4">Download the video</a>
@@ -97,78 +104,108 @@ tbody th{font-size:16px;font-weight:650}
 <tr><th scope="row">Follower<small>Follows the puck&#x27;s current position</small></th><td>451</td><td>567</td><td class="diff">-116</td><td>5,856</td></tr>
 <tr><th scope="row">Static<small>Holds the center of the goal</small></th><td>100</td><td>1,747</td><td class="diff">-1,647</td><td>6,649</td></tr>
 </tbody></table></div>
+<h3 id="rl-results">Ricochet RL vs the seven league players</h3>
+<p><b>7 / 7 SERIES WON</b> Wins and losses below are for Ricochet RL. Each opponent faced it in 2,000 starts, played from both sides in local MuJoCo on the Cyberwave scene.</p>
+<div class="scroll"><table class="duels" aria-label="Ricochet RL results in local MuJoCo">
+<thead><tr><th scope="col">Opponent</th><th scope="col">Wins</th><th scope="col">Losses</th><th scope="col">Difference</th><th scope="col">Draws</th></tr></thead><tbody>
+<tr><th scope="row">PlannerPro</th><td>217</td><td>87</td><td class="diff">+130</td><td>3,182</td></tr>
+<tr><th scope="row">Punch</th><td>184</td><td>86</td><td class="diff">+98</td><td>3,094</td></tr>
+<tr><th scope="row">Sniper</th><td>146</td><td>79</td><td class="diff">+67</td><td>3,245</td></tr>
+<tr><th scope="row">Predictor</th><td>129</td><td>73</td><td class="diff">+56</td><td>3,294</td></tr>
+<tr><th scope="row">Striker</th><td>129</td><td>76</td><td class="diff">+53</td><td>3,273</td></tr>
+<tr><th scope="row">Follower</th><td>498</td><td>98</td><td class="diff">+400</td><td>1,978</td></tr>
+<tr><th scope="row">Static</th><td>1,011</td><td>21</td><td class="diff">+990</td><td>2,962</td></tr>
+</tbody></table></div>
 <h3 id="head-to-head">Head-to-head</h3>
+<p><b>Ricochet RL row and column</b> Local MuJoCo · 4,000 rallies scheduled per pairing. All other cells use the Cyberwave cloud tournament · 1,600 per pairing. Counts exclude invalid pairs.</p>
 <p>Read across a row for wins–losses against each opponent. Select a score to see the draws.</p>
 <div class="scroll" role="region" aria-label="All matchups" tabindex="0">
 <table class="matrix" aria-labelledby="head-to-head">
-<thead><tr><th scope="col">Strategy</th><th scope="col">PlannerPro</th><th scope="col">Punch</th><th scope="col">Sniper</th><th scope="col">Predictor</th><th scope="col">Striker</th><th scope="col">Follower</th><th scope="col">Static</th></tr></thead><tbody>
-<tr><th scope="row">PlannerPro</th>
+<thead><tr><th scope="col">Strategy</th><th scope="col">Ricochet RL</th><th scope="col">PlannerPro</th><th scope="col">Punch</th><th scope="col">Sniper</th><th scope="col">Predictor</th><th scope="col">Striker</th><th scope="col">Follower</th><th scope="col">Static</th></tr></thead><tbody>
+<tr><th scope="row">Ricochet RL</th>
 <td class="self">—</td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Punch · 42 wins, 25 losses, 1,209 draws">42–25</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Sniper · 30 wins, 28 losses, 1,250 draws">30–28</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Predictor · 27 wins, 21 losses, 1,268 draws">27–21</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Striker · 31 wins, 27 losses, 1,246 draws">31–27</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Follower · 126 wins, 36 losses, 954 draws">126–36</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Static · 297 wins, 11 losses, 1,120 draws">297–11</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Ricochet RL vs PlannerPro · 217 wins, 87 losses, 3,182 draws · Local MuJoCo">217–87</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Ricochet RL vs Punch · 184 wins, 86 losses, 3,094 draws · Local MuJoCo">184–86</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Ricochet RL vs Sniper · 146 wins, 79 losses, 3,245 draws · Local MuJoCo">146–79</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Ricochet RL vs Predictor · 129 wins, 73 losses, 3,294 draws · Local MuJoCo">129–73</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Ricochet RL vs Striker · 129 wins, 76 losses, 3,273 draws · Local MuJoCo">129–76</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Ricochet RL vs Follower · 498 wins, 98 losses, 1,978 draws · Local MuJoCo">498–98</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Ricochet RL vs Static · 1011 wins, 21 losses, 2,962 draws · Local MuJoCo">1011–21</button></td>
+</tr>
+<tr><th scope="row">PlannerPro</th>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Ricochet RL · 87 wins, 217 losses, 3,182 draws · Local MuJoCo">87–217</button></td>
+<td class="self">—</td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Punch · 42 wins, 25 losses, 1,209 draws · Cyberwave cloud">42–25</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Sniper · 30 wins, 28 losses, 1,250 draws · Cyberwave cloud">30–28</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Predictor · 27 wins, 21 losses, 1,268 draws · Cyberwave cloud">27–21</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Striker · 31 wins, 27 losses, 1,246 draws · Cyberwave cloud">31–27</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Follower · 126 wins, 36 losses, 954 draws · Cyberwave cloud">126–36</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="PlannerPro vs Static · 297 wins, 11 losses, 1,120 draws · Cyberwave cloud">297–11</button></td>
 </tr>
 <tr><th scope="row">Punch</th>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs PlannerPro · 25 wins, 42 losses, 1,209 draws">25–42</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Ricochet RL · 86 wins, 184 losses, 3,094 draws · Local MuJoCo">86–184</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs PlannerPro · 25 wins, 42 losses, 1,209 draws · Cyberwave cloud">25–42</button></td>
 <td class="self">—</td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Sniper · 27 wins, 33 losses, 1,304 draws">27–33</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Predictor · 25 wins, 29 losses, 1,324 draws">25–29</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Striker · 30 wins, 31 losses, 1,305 draws">30–31</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Punch vs Follower · 123 wins, 42 losses, 917 draws">123–42</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Punch vs Static · 313 wins, 13 losses, 1,106 draws">313–13</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Sniper · 27 wins, 33 losses, 1,304 draws · Cyberwave cloud">27–33</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Predictor · 25 wins, 29 losses, 1,324 draws · Cyberwave cloud">25–29</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Punch vs Striker · 30 wins, 31 losses, 1,305 draws · Cyberwave cloud">30–31</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Punch vs Follower · 123 wins, 42 losses, 917 draws · Cyberwave cloud">123–42</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Punch vs Static · 313 wins, 13 losses, 1,106 draws · Cyberwave cloud">313–13</button></td>
 </tr>
 <tr><th scope="row">Sniper</th>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Sniper vs PlannerPro · 28 wins, 30 losses, 1,250 draws">28–30</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Punch · 33 wins, 27 losses, 1,304 draws">33–27</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Sniper vs Ricochet RL · 79 wins, 146 losses, 3,245 draws · Local MuJoCo">79–146</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Sniper vs PlannerPro · 28 wins, 30 losses, 1,250 draws · Cyberwave cloud">28–30</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Punch · 33 wins, 27 losses, 1,304 draws · Cyberwave cloud">33–27</button></td>
 <td class="self">—</td>
-<td class="tie"><button type="button" aria-pressed="false" aria-label="Sniper vs Predictor · 25 wins, 25 losses, 1,340 draws">25–25</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Striker · 31 wins, 28 losses, 1,331 draws">31–28</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Follower · 89 wins, 39 losses, 966 draws">89–39</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Static · 294 wins, 11 losses, 1,129 draws">294–11</button></td>
+<td class="tie"><button type="button" aria-pressed="false" aria-label="Sniper vs Predictor · 25 wins, 25 losses, 1,340 draws · Cyberwave cloud">25–25</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Striker · 31 wins, 28 losses, 1,331 draws · Cyberwave cloud">31–28</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Follower · 89 wins, 39 losses, 966 draws · Cyberwave cloud">89–39</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Sniper vs Static · 294 wins, 11 losses, 1,129 draws · Cyberwave cloud">294–11</button></td>
 </tr>
 <tr><th scope="row">Predictor</th>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Predictor vs PlannerPro · 21 wins, 27 losses, 1,268 draws">21–27</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Punch · 29 wins, 25 losses, 1,324 draws">29–25</button></td>
-<td class="tie"><button type="button" aria-pressed="false" aria-label="Predictor vs Sniper · 25 wins, 25 losses, 1,340 draws">25–25</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Predictor vs Ricochet RL · 73 wins, 129 losses, 3,294 draws · Local MuJoCo">73–129</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Predictor vs PlannerPro · 21 wins, 27 losses, 1,268 draws · Cyberwave cloud">21–27</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Punch · 29 wins, 25 losses, 1,324 draws · Cyberwave cloud">29–25</button></td>
+<td class="tie"><button type="button" aria-pressed="false" aria-label="Predictor vs Sniper · 25 wins, 25 losses, 1,340 draws · Cyberwave cloud">25–25</button></td>
 <td class="self">—</td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Predictor vs Striker · 25 wins, 26 losses, 1,345 draws">25–26</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Follower · 92 wins, 31 losses, 1,023 draws">92–31</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Static · 284 wins, 8 losses, 1,148 draws">284–8</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Predictor vs Striker · 25 wins, 26 losses, 1,345 draws · Cyberwave cloud">25–26</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Follower · 92 wins, 31 losses, 1,023 draws · Cyberwave cloud">92–31</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Predictor vs Static · 284 wins, 8 losses, 1,148 draws · Cyberwave cloud">284–8</button></td>
 </tr>
 <tr><th scope="row">Striker</th>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Striker vs PlannerPro · 27 wins, 31 losses, 1,246 draws">27–31</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Punch · 31 wins, 30 losses, 1,305 draws">31–30</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Striker vs Sniper · 28 wins, 31 losses, 1,331 draws">28–31</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Predictor · 26 wins, 25 losses, 1,345 draws">26–25</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Striker vs Ricochet RL · 76 wins, 129 losses, 3,273 draws · Local MuJoCo">76–129</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Striker vs PlannerPro · 27 wins, 31 losses, 1,246 draws · Cyberwave cloud">27–31</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Punch · 31 wins, 30 losses, 1,305 draws · Cyberwave cloud">31–30</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Striker vs Sniper · 28 wins, 31 losses, 1,331 draws · Cyberwave cloud">28–31</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Predictor · 26 wins, 25 losses, 1,345 draws · Cyberwave cloud">26–25</button></td>
 <td class="self">—</td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Follower · 91 wins, 38 losses, 979 draws">91–38</button></td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Static · 294 wins, 11 losses, 1,129 draws">294–11</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Follower · 91 wins, 38 losses, 979 draws · Cyberwave cloud">91–38</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Striker vs Static · 294 wins, 11 losses, 1,129 draws · Cyberwave cloud">294–11</button></td>
 </tr>
 <tr><th scope="row">Follower</th>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs PlannerPro · 36 wins, 126 losses, 954 draws">36–126</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Punch · 42 wins, 123 losses, 917 draws">42–123</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Sniper · 39 wins, 89 losses, 966 draws">39–89</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Predictor · 31 wins, 92 losses, 1,023 draws">31–92</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Striker · 38 wins, 91 losses, 979 draws">38–91</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Ricochet RL · 98 wins, 498 losses, 1,978 draws · Local MuJoCo">98–498</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs PlannerPro · 36 wins, 126 losses, 954 draws · Cyberwave cloud">36–126</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Punch · 42 wins, 123 losses, 917 draws · Cyberwave cloud">42–123</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Sniper · 39 wins, 89 losses, 966 draws · Cyberwave cloud">39–89</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Predictor · 31 wins, 92 losses, 1,023 draws · Cyberwave cloud">31–92</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Follower vs Striker · 38 wins, 91 losses, 979 draws · Cyberwave cloud">38–91</button></td>
 <td class="self">—</td>
-<td class="win"><button type="button" aria-pressed="false" aria-label="Follower vs Static · 265 wins, 46 losses, 1,017 draws">265–46</button></td>
+<td class="win"><button type="button" aria-pressed="false" aria-label="Follower vs Static · 265 wins, 46 losses, 1,017 draws · Cyberwave cloud">265–46</button></td>
 </tr>
 <tr><th scope="row">Static</th>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs PlannerPro · 11 wins, 297 losses, 1,120 draws">11–297</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Punch · 13 wins, 313 losses, 1,106 draws">13–313</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Sniper · 11 wins, 294 losses, 1,129 draws">11–294</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Predictor · 8 wins, 284 losses, 1,148 draws">8–284</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Striker · 11 wins, 294 losses, 1,129 draws">11–294</button></td>
-<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Follower · 46 wins, 265 losses, 1,017 draws">46–265</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Ricochet RL · 21 wins, 1011 losses, 2,962 draws · Local MuJoCo">21–1011</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs PlannerPro · 11 wins, 297 losses, 1,120 draws · Cyberwave cloud">11–297</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Punch · 13 wins, 313 losses, 1,106 draws · Cyberwave cloud">13–313</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Sniper · 11 wins, 294 losses, 1,129 draws · Cyberwave cloud">11–294</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Predictor · 8 wins, 284 losses, 1,148 draws · Cyberwave cloud">8–284</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Striker · 11 wins, 294 losses, 1,129 draws · Cyberwave cloud">11–294</button></td>
+<td class="loss"><button type="button" aria-pressed="false" aria-label="Static vs Follower · 46 wins, 265 losses, 1,017 draws · Cyberwave cloud">46–265</button></td>
 <td class="self">—</td>
 </tr>
 </tbody></table></div>
 <output id="matchup" aria-live="polite"></output>
 <!-- /scoreboard -->
-<p>27,530 rallies counted after physics checks. Draws contribute zero to wins minus losses. No difference among the five leaders was statistically significant after correcting for all 21 matchups.</p>
+<p>In the cloud tournament, 27,530 rallies counted after physics checks. Draws contribute zero to wins minus losses. No difference among the five leaders was statistically significant after correcting for all 21 matchups.</p>
 <nav aria-label="Reproduce the project">
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/results/README.md">Read the cloud study</a>
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/cloud/README.md">Build the Cyberwave scene</a>
@@ -176,13 +213,13 @@ tbody th{font-size:16px;font-weight:650}
 </nav>
 </section>
 <section id="ricochet" aria-labelledby="rl-title">
-<h2 id="rl-title"><span>Ricochet</span> · from self-play to my table</h2>
+<h2 id="rl-title"><span>Ricochet RL</span> · from self-play to my table</h2>
 <p>I trained a small network in 16,000 rallies and gave it a planner for rebounds. In a separate local MuJoCo test on the Cyberwave scene it beat all seven scripted players, including PlannerPro (217–87) and Punch (184–86).</p>
-<video controls playsinline preload="metadata" aria-label="Four simulated Ricochet rallies in slow motion" src="selfplay_runs/ricochet/examples.mp4"></video>
+<video controls playsinline preload="metadata" aria-label="Four simulated Ricochet RL rallies in slow motion" src="selfplay_runs/ricochet/examples.mp4"></video>
 <p><b>SIMULATION</b> Four rallies in slow motion. Two wins, one loss and a draw.</p>
 <h3>Then I played against it</h3>
 <p>The same network ran on my real SO-101 for 151 seconds. It felt a little smarter than my old bot. What stood out was the defense. The forward jab only fired twice, so most of the time I was trying to beat its positioning.</p>
-<nav aria-label="Ricochet experiment">
+<nav aria-label="Ricochet RL experiment">
 <a href="https://github.com/balakhonoff/so101-hockey-league/tree/main/selfplay_runs/real">Replay the real decisions</a>
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/RICOCHET.md">See all nine matchups</a>
 <a href="https://github.com/balakhonoff/so101-hockey-league/blob/main/SELFPLAY.md">Train the network</a>

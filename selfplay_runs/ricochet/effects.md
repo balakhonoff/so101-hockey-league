@@ -1,4 +1,4 @@
-# Ricochet | Magnitude of the advantage
+# Ricochet RL | Magnitude of the advantage
 
 A goal ends a rally. A timeout counts as a draw. Net goals per 100 valid rallies include draws in the denominator. The 95% intervals describe each opponent separately. They use 20,000 bootstrap resamples of whole valid starts, preserving both seats. Use the [adjusted tests](README.md) for the nine-opponent conclusion.
 
